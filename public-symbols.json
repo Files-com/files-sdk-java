@@ -1932,6 +1932,10 @@
           "field": "key",
           "getter": "getKey"
         },
+        "logo_url": {
+          "field": "logoUrl",
+          "getter": "getLogoUrl"
+        },
         "name": {
           "field": "name",
           "getter": "getName"

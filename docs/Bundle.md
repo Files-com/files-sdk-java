@@ -535,6 +535,7 @@ Bundle result = bundle.update(parameters);
 ```java
 Bundle bundle = Bundle.find(1L, null, null);
 HashMap<String, Object> parameters = new HashMap<>();
+parameters.put("path", "path");
 parameters.put("recursive", true);
 BundlePath result = bundle.updateBundle(parameters);
 ```

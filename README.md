@@ -1,19 +1,14 @@
 # Files.com Java Client
 
-The Files.com Java Client provides a direct, high performance integration to Files.com from applications written in Java.
+The Files.com Java SDK lets Java applications manage files, folders, users, and other resources through the Files.com API.
 
-Files.com is the cloud-native, next-gen MFT, SFTP, and secure file-sharing platform that replaces brittle legacy servers with one always-on, secure fabric. Automate mission-critical file flows—across any cloud, protocol, or partner—while supporting human collaboration and eliminating manual work.
-
-With universal SFTP, AS2, HTTPS, and 50+ native connectors backed by military-grade encryption, Files.com unifies governance, visibility, and compliance in a single pane of glass.
-
-The content included here should be enough to get started, but please visit our
-[Developer Documentation Website](https://developers.files.com/java/) for the complete documentation.
+The [developer documentation](https://developers.files.com/java/) provides the complete API reference and additional guides for integrating the SDK into your application.
 
 ## Introduction
 
 For integration choices and credential scope, start with [SDKs & APIs](https://www.files.com/docs/clients-and-protocols/sdks-and-apis). [Scripts, APIs & Application Workflows](https://www.files.com/docs/automated-workflows/scripts-apis-and-application-workflows) explains how to coordinate Files.com operations with the work your application owns.
 
-The Files.com Java client library provides convenient access to the Files.com API from JVM based applications.
+The Files.com Java SDK provides access to the Files.com API from JVM applications.
 
 ### Installation
 
@@ -92,9 +87,7 @@ application; see Logging in the configuration documentation.
 
 ### Files.com is Committed to Java
 
-Java is a core language used by the Files.com team for internal development.  This library is directly used by our official Boomi integration and our official MuleSoft integration.
-
-As such, this library is actively developed and should be expected to be highly performant.
+Java is a core language for development at Files.com. Our official Boomi and MuleSoft integrations use this SDK directly, so we actively maintain it for our own integrations as well as for customer applications.
 
 Explore the [files-sdk-java](https://github.com/Files-com/files-sdk-java) code on GitHub.
 
@@ -151,17 +144,11 @@ Don't forget to replace the placeholder, `YOUR_API_KEY`, with your actual API ke
 
 Create a session with the username and password of an active user. The session uses that user's permissions, including any delegated administrative access. [Workspaces](https://developers.files.com/java/overview/workspaces) describes account scope and administrative access.
 
-Sessions use the exact same session timeout settings as web interface sessions. When a
-session times out, simply create a new session and resume where you left off. This process is not
-automatically handled by our SDKs because we do not want to store password information in memory without
-your explicit consent.
+Sessions use the same timeout settings as sessions in the web interface. When a session expires, create a new one and use it to authenticate subsequent SDK calls. The SDK does not renew sessions automatically because doing so would require keeping your password in memory without your explicit consent.
 
 #### Logging In
 
-To create a session, the `create` method is called on the `Session` object with the user's username and
-password.
-
-This returns a session object that can be used to authenticate SDK method calls.
+To create a session, call `Session.create()` with the user's username and password. The returned session object can be used to authenticate subsequent SDK calls.
 
 ```java title="Example Request"
 import com.files.exceptions.*;
@@ -184,7 +171,7 @@ try {
 
 #### Using a Session
 
-Once a session has been created, you can store the session globally, use the session per object, or use the session per request to authenticate SDK operations.
+Once you have created a session, you can configure it globally or use it to authenticate a particular object or request.
 
 ```java title="Example Request"
 import com.files.FilesClient;
@@ -215,7 +202,7 @@ try {
 
 #### Logging Out
 
-User sessions can be ended calling the `destroy` method on the `session` object.
+To end a user session, call `session.destroy()` on the session object returned when you logged in.
 
 ```java title="Example Request"
 import com.files.exceptions.*;
@@ -240,10 +227,9 @@ and Connections. The static methods, such as `User.list()`, are configured by ca
 
 #### Base URL
 
-Set this to the full https:// URL of your Files.com subdomain (e.g. `https://MY-SUBDOMAIN.files.com`).
-This is not required in most cases, but one benefit of setting it is that it ensures that authentication failures will be logged to your site's API logs.  Without setting this, we won't know which site to associate the authentication failure with, and it won't be logged to your site's API logs.
-This is always required if your site is configured to disable global acceleration.
-This can also be set to use a mock server in development or CI.
+Setting a base URL is optional for most sites. Use your site's full HTTPS address, such as `https://MY-SUBDOMAIN.files.com`, to identify the site even when authentication fails. This allows those failures to appear in your site's API logs. Without a site-specific URL, Files.com cannot associate an authentication failure with your site or record it in those logs.
+
+You must set a site-specific base URL if your site has global acceleration disabled. You can also point the SDK at a mock server for development or CI.
 
 ```java title="Example setting"
 import com.files.FilesClient;
@@ -509,18 +495,11 @@ FilesClient client = FilesClient.builder()
 
 ### Site Regions
 
-Some sites must be reached through a server of their own. When Files.com answers a request with
-a `not-authenticated/lockout-region-mismatch` error naming that server, the client sends the
-request there instead, as one of its retries, and sends the rest of that call's requests there,
-such as those of an upload. When the request used the client's own credentials, the client keeps
-sending its later requests there too; a call with its own `api_key` or `session_id`, or one that
-creates a session, moves only itself, and the next such call starts at the client's server
-again, unless it continues an upload, with the same options, from the part that call returned,
-as `FileUploadPart.putInputStream` does. By default it does so only for Files.com's own servers,
-whose names end in `files.com`, over HTTPS; the credentials never go anywhere else.
-`RegionRelocationPolicy.DISABLED` reports the error instead, as `LockoutRegionMismatchException`,
-and a policy of your own can approve your custom domain. For the static methods, set the
-`regionRelocation` property to `false` to disable it.
+Some sites must be reached through a particular API host. When Files.com returns `not-authenticated/lockout-region-mismatch` naming that host, the client uses one of its retries to resend the request there. All remaining requests belonging to the call, including the subsequent requests of an upload, then use that host.
+
+When the request uses the client's own credentials, the client also retains the new host for later calls. A call with its own `api_key` or `session_id`, or one that creates a session, relocates only that operation, so the next such call starts at the client's configured host again. An upload continued from a returned part with the same options, such as through `FileUploadPart.putInputStream`, retains the host to which it was relocated.
+
+The default policy allows relocation only to Files.com's own HTTPS hosts, whose names end in `files.com`, so region relocation keeps credentials within those hosts. You can supply a custom policy through the client's `regionRelocation()` builder method to approve your own domain. To disable relocation and receive `LockoutRegionMismatchException` instead, use `RegionRelocationPolicy.DISABLED`. For static methods, set the `regionRelocation` property to `false`.
 
 ```java title="Example Request"
 import com.files.FilesClient;
@@ -621,16 +600,11 @@ To sort the returned data, pass in the ```sort_by``` method argument.
 Each resource supports a unique set of valid sort fields and can only be sorted by one field at a
 time.
 
-The argument value is a Java ```HashMap<String, Object>``` object that has a property of the
-resource field name sort on and a value of either ```"asc"``` or ```"desc"``` to specify the sort
-order.
+Use a Java `HashMap<String, Object>` with the field name as its key and `"asc"` or `"desc"` as its value.
 
-#### Special note about the List Folder Endpoint
+#### Folder Listing Order
 
-For historical reasons, and to maintain compatibility
-with a variety of other cloud-based MFT and EFSS services, Folders will always be listed before Files
-when listing a Folder.  This applies regardless of the sorting parameters you provide.  These *will* be
-used, after the initial sort application of Folders before Files.
+Folder listings always place folders before files, regardless of the requested sort order. The sort parameters apply within each group. This preserves compatibility with the folder-first order used by other file-transfer and file-sharing services.
 
 ```java title="Sort Example"
 import com.files.ListIterator;
@@ -667,8 +641,7 @@ single field.
 Each resource supports a unique set of valid filter fields, filter combinations, and combinations of
 filters and sort fields.
 
-The passed in argument value is a Java ```HashMap<String, Object>``` object that has a key of the
-resource field name to filter on and a passed in value to use in the filter comparison.
+Use a Java `HashMap<String, Object>` with the field name as its key and the comparison value as its value.
 
 #### Filter Types
 
@@ -970,20 +943,9 @@ FilesClient.language = "es";
 
 ## Errors
 
-The Files.com Java SDK will return errors by raising exceptions. There are many exception classes defined in the Files SDK that correspond
-to specific errors.
+The Java SDK throws exceptions when an operation fails. SDK exceptions originate within the SDK, such as parameter validation or connection failures. API exceptions represent errors returned by the Files.com API and are grouped by error type. The exception class identifies the kind of failure, while its `getMessage()` method provides details of the particular error.
 
-The raised exceptions come from two categories:
-
-1.  SDK Exceptions - errors that originate within the SDK
-2.  API Exceptions - errors that occur due to the response from the Files.com API.  These errors are grouped into common error types.
-
-There are several types of exceptions within each category.  Exception classes indicate different types of errors and are named in a
-fashion that describe the general premise of the originating error.  More details can be found in the exception object message using the
-`getMessage()` method.
-
-Use standard Java exception handling to detect and deal with errors.  It is generally recommended to catch specific errors first, then
-catch the general `SdkException` exception as a catch-all.
+Use standard Java exception handling to respond to these errors. Handle the specific exception classes that need their own response first. You can then catch `SdkException` to handle any remaining SDK or API exceptions.
 
 ```java title="Example Error Handling"
 import com.files.exceptions.*;
@@ -1028,8 +990,7 @@ RuntimeException
 
 #### API Errors
 
-API errors are errors returned by the Files.com API.  Each exception class inherits from an error group base class.
-The error group base class indicates a particular type of error.
+Each API exception class inherits from a base class for its error group. This lets you catch a specific error or handle the broader category through the group's base class.
 
 The SDK chooses the exception class from the `type` in the error response, never from the HTTP status code. A
 response whose `type` the SDK does not recognize raises `ApiErrorException` itself, which still provides the
@@ -1261,10 +1222,7 @@ RuntimeException
 
 ## Pagination
 
-Certain API operations return lists of objects. When the number of objects in the list is large,
-the API will paginate the results.
-
-The Files.com Java SDK provides multiple ways to paginate through lists of objects.
+Some API operations divide large lists of results into pages. The Java SDK provides several ways to work with those results: you can iterate lazily, load individual pages or collect the complete list in memory.
 
 ### Automatic Pagination
 

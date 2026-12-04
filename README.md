@@ -579,12 +579,11 @@ several clients to share its connections: closing a client leaves it open, and y
 no client uses it.
 
 `customize` adjusts the Apache `HttpClientBuilder`, for a proxy, credentials for it,
-interceptors for instrumentation or default headers. `sslContext` sets trusted certificates or a
-client certificate; `connectionManager` uses a pool you manage. Whatever you customize, the SDK
-turns off Apache's own retries, so each request stays within the client's retry limit, and it
-removes Files.com credentials from every request, first or redirected, that is not sent to the
-API root its call started at. It does so as each request is written to its connection, so replacing the HTTP
-processor, request executor or redirect strategy does not change it.
+interceptors for instrumentation or default headers. Use default headers for integration metadata.
+Do not put API keys, passwords, or other credentials in them. Use the client's API key or session
+settings for Files.com authentication.
+
+`sslContext` sets trusted certificates or a client certificate; `connectionManager` uses a pool you manage.
 
 Closing a client cancels its calls and transfers still running and waits for them to stop, even
 if the closing thread is interrupted, which then keeps its interrupt status; a second `close`
@@ -2434,9 +2433,8 @@ http.close();
   the client, or a transport that owns it, closes it for every transport using it.
 - Transports using one client share its pool's limits for transfers.
 - Only a client built this way can be given to a transport: an Apache client built otherwise could
-  bypass the SDK's protections. Your own requests never carry Files.com credentials, which are removed
-  as each request is written unless a Files.com client sends it to its API root. The client does not
-  retry automatically; each Files.com client retries its requests itself, within its own limit.
+  bypass the SDK's protections. The client does not retry automatically; each Files.com client
+  retries its requests itself, within its own limit.
 
 ## Using `java.nio.file` with Files.com
 

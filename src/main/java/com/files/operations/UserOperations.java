@@ -872,7 +872,7 @@ public final class UserOperations extends ResourceOperations {
    * <li>{@code workspace_admin} (Boolean): Whether the user is an administrator of their own Custom Workspace. Does not reflect administration granted through Permissions.</li>
    * <li>{@code username} (String): User's username</li>
    * <li>{@code workspace_id} (Long): Workspace ID. Only Site Administrators can change this field. Values supplied by Workspace Administrators, Group Administrators, or other non-Site Administrators using `/user` are ignored.</li>
-   * <li>{@code clear_2fa} (Boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.</li>
+   * <li>{@code clear_2fa} (Boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.</li>
    * <li>{@code convert_to_partner_user} (Boolean): Required when assigning a Partner to an existing non-Partner user. If true, convert the user by assigning the partner_id provided.</li>
    * </ul>
    *

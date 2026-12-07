@@ -197,7 +197,7 @@
 * `password` / `password`  (string): User password.
 * `password_confirmation` / `passwordConfirmation`  (string): Optional, but if provided, we will ensure that it matches the value sent in `password`.
 * `announcements_read` / `announcementsRead`  (boolean): Signifies that the user has read all the announcements in the UI.
-* `clear_2fa` / `clear2fa`  (boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.
+* `clear_2fa` / `clear2fa`  (boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.
 * `convert_to_partner_user` / `convertToPartnerUser`  (boolean): Required when assigning a Partner to an existing non-Partner user. If true, convert the user by assigning the partner_id provided.
 
 
@@ -574,7 +574,7 @@ User user = User.update(1L, parameters, null);
 * `workspace_admin` (Boolean): Whether the user is an administrator of their own Custom Workspace. Does not reflect administration granted through Permissions.
 * `username` (String): User's username
 * `workspace_id` (Long): Workspace ID. Only Site Administrators can change this field. Values supplied by Workspace Administrators, Group Administrators, or other non-Site Administrators using `/user` are ignored.
-* `clear_2fa` (Boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.
+* `clear_2fa` (Boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.
 * `convert_to_partner_user` (Boolean): Required when assigning a Partner to an existing non-Partner user. If true, convert the user by assigning the partner_id provided.
 
 
@@ -785,7 +785,7 @@ User result = user.update(parameters);
 * `workspace_admin` (Boolean): Whether the user is an administrator of their own Custom Workspace. Does not reflect administration granted through Permissions.
 * `username` (String): User's username
 * `workspace_id` (Long): Workspace ID. Only Site Administrators can change this field. Values supplied by Workspace Administrators, Group Administrators, or other non-Site Administrators using `/user` are ignored.
-* `clear_2fa` (Boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.
+* `clear_2fa` (Boolean): If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.
 * `convert_to_partner_user` (Boolean): Required when assigning a Partner to an existing non-Partner user. If true, convert the user by assigning the partner_id provided.
 
 

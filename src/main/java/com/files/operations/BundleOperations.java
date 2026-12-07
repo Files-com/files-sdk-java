@@ -248,7 +248,7 @@ public final class BundleOperations extends ResourceOperations {
    * <li>{@code create_snapshot} (Boolean): If true, create a snapshot of this bundle's contents.</li>
    * <li>{@code dont_separate_submissions_by_folder} (Boolean): Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.</li>
    * <li>{@code expires_at} (String): Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.</li>
-   * <li>{@code finalize_snapshot} (Boolean): If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.</li>
+   * <li>{@code finalize_snapshot} (Boolean): Has no effect. A Share Link's snapshot is always finalized when the link is created.</li>
    * <li>{@code max_uses} (Long): Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.</li>
    * <li>{@code group_id} (Long): Owning group ID. If set, members of this group can view, edit, and share this Share Link.</li>
    * <li>{@code internal_name} (String): Internal name for identifying this Share Link.</li>
@@ -537,7 +537,7 @@ public final class BundleOperations extends ResourceOperations {
    * <li>{@code description} (String): Public description</li>
    * <li>{@code dont_separate_submissions_by_folder} (Boolean): Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.</li>
    * <li>{@code expires_at} (String): Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.</li>
-   * <li>{@code finalize_snapshot} (Boolean): If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.</li>
+   * <li>{@code finalize_snapshot} (Boolean): Has no effect. A Share Link's snapshot is always finalized when the link is created.</li>
    * <li>{@code inbox_id} (Long): ID of the associated inbox, if available.</li>
    * <li>{@code max_uses} (Long): Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.</li>
    * <li>{@code group_id} (Long): Owning group ID. If set, members of this group can view, edit, and share this Share Link.</li>

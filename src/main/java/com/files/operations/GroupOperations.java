@@ -216,8 +216,8 @@ public final class GroupOperations extends ResourceOperations {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code notes} (String): Group notes.</li>
-   * <li>{@code user_ids} (String): A list of user ids. If sent as a string, should be comma-delimited.</li>
-   * <li>{@code admin_ids} (String): A list of group admin user ids. If sent as a string, should be comma-delimited.</li>
+   * <li>{@code user_ids} (String): A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.</li>
+   * <li>{@code admin_ids} (String): A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.</li>
    * <li>{@code ai_assistant_personality_id} (Long): AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.</li>
    * <li>{@code ftp_permission} (Boolean): If true, users in this group can use FTP to login.  This will override a false value of `ftp_permission` on the user level.</li>
    * <li>{@code sftp_permission} (Boolean): If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level.</li>
@@ -336,8 +336,8 @@ public final class GroupOperations extends ResourceOperations {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code notes} (String): Group notes.</li>
-   * <li>{@code user_ids} (String): A list of user ids. If sent as a string, should be comma-delimited.</li>
-   * <li>{@code admin_ids} (String): A list of group admin user ids. If sent as a string, should be comma-delimited.</li>
+   * <li>{@code user_ids} (String): A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.</li>
+   * <li>{@code admin_ids} (String): A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.</li>
    * <li>{@code ai_assistant_personality_id} (Long): AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.</li>
    * <li>{@code ftp_permission} (Boolean): If true, users in this group can use FTP to login.  This will override a false value of `ftp_permission` on the user level.</li>
    * <li>{@code sftp_permission} (Boolean): If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level.</li>

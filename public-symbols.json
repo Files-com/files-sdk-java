@@ -3565,6 +3565,10 @@
           "field": "outboundIpAddresses",
           "getter": "getOutboundIpAddresses"
         },
+        "s3_cors_allowed_origins": {
+          "field": "s3CorsAllowedOrigins",
+          "getter": "getS3CorsAllowedOrigins"
+        },
         "ssl_certificate_id": {
           "field": "sslCertificateId",
           "getter": "getSslCertificateId"

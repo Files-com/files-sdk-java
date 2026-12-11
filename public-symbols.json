@@ -2081,6 +2081,78 @@
       "operations": {
       }
     },
+    "AutomationFormFillerPreview": {
+      "class": "AutomationFormFillerPreview",
+      "client_accessor": "automationFormFillerPreviews",
+      "fields": {
+        "created_at": {
+          "field": "createdAt",
+          "getter": "getCreatedAt"
+        },
+        "error": {
+          "field": "error",
+          "getter": "getError"
+        },
+        "fields": {
+          "field": "fields",
+          "getter": "getFields"
+        },
+        "flatten_pdf": {
+          "field": "flattenPdf",
+          "getter": "getFlattenPdf"
+        },
+        "format": {
+          "field": "format",
+          "getter": "getFormat"
+        },
+        "id": {
+          "field": "id",
+          "getter": "getId"
+        },
+        "mapping_script": {
+          "field": "mappingScript",
+          "getter": "getMappingScript"
+        },
+        "mode": {
+          "field": "mode",
+          "getter": "getMode"
+        },
+        "preview_url": {
+          "field": "previewUrl",
+          "getter": "getPreviewUrl"
+        },
+        "shrink_pdf_text": {
+          "field": "shrinkPdfText",
+          "getter": "getShrinkPdfText"
+        },
+        "status": {
+          "field": "status",
+          "getter": "getStatus"
+        },
+        "template_file": {
+          "field": "templateFile",
+          "getter": "getTemplateFile"
+        },
+        "workspace_id": {
+          "field": "workspaceId",
+          "getter": "getWorkspaceId"
+        }
+      },
+      "operations": {
+        "get /automation_form_filler_previews/{id}": {
+          "method": "find",
+          "aliases": {
+            "get": "get"
+          },
+          "arguments": {
+            "id": "id"
+          }
+        },
+        "post /automation_form_filler_previews": {
+          "method": "create"
+        }
+      }
+    },
     "AutomationLog": {
       "class": "AutomationLog",
       "client_accessor": "automationLogs",

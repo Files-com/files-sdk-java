@@ -22,6 +22,7 @@ import com.files.operations.As2IncomingMessageOperations;
 import com.files.operations.As2OutgoingMessageOperations;
 import com.files.operations.As2PartnerOperations;
 import com.files.operations.As2StationOperations;
+import com.files.operations.AutomationFormFillerPreviewOperations;
 import com.files.operations.AutomationLogOperations;
 import com.files.operations.AutomationOperations;
 import com.files.operations.AutomationRunOperations;
@@ -480,6 +481,14 @@ public final class FilesClient implements Closeable {
   public AutomationOperations automations() {
     runtime.ensureOpen();
     return new AutomationOperations(this);
+  }
+
+  /**
+   * AutomationFormFillerPreview operations that run with this client.
+   */
+  public AutomationFormFillerPreviewOperations automationFormFillerPreviews() {
+    runtime.ensureOpen();
+    return new AutomationFormFillerPreviewOperations(this);
   }
 
   /**

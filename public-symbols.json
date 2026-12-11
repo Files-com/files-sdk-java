@@ -8253,6 +8253,14 @@
           "field": "id",
           "getter": "getId"
         },
+        "key_size": {
+          "field": "keySize",
+          "getter": "getKeySize"
+        },
+        "key_type": {
+          "field": "keyType",
+          "getter": "getKeyType"
+        },
         "last_login_at": {
           "field": "lastLoginAt",
           "getter": "getLastLoginAt"

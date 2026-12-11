@@ -283,6 +283,54 @@ public class PublicKey implements ModelInterface {
   }
 
   /**
+   * SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+   */
+  @JsonProperty("key_type")
+  public String keyType;
+
+  /**
+   * Gets {@link #keyType}.
+   *
+   * @return the value of {@link #keyType}
+   */
+  public String getKeyType() {
+    return keyType;
+  }
+
+  /**
+   * Sets {@link #keyType}.
+   *
+   * @param keyType the new value
+   */
+  public void setKeyType(String keyType) {
+    this.keyType = keyType;
+  }
+
+  /**
+   * SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+   */
+  @JsonProperty("key_size")
+  public Long keySize;
+
+  /**
+   * Gets {@link #keySize}.
+   *
+   * @return the value of {@link #keySize}
+   */
+  public Long getKeySize() {
+    return keySize;
+  }
+
+  /**
+   * Sets {@link #keySize}.
+   *
+   * @param keySize the new value
+   */
+  public void setKeySize(Long keySize) {
+    this.keySize = keySize;
+  }
+
+  /**
    * Only returned when generating keys. Can be invalid, not_generated, generating, complete
    */
   @JsonProperty("status")
@@ -613,6 +661,8 @@ public class PublicKey implements ModelInterface {
     this.expired = canonical.expired;
     this.fingerprint = canonical.fingerprint;
     this.fingerprintSha256 = canonical.fingerprintSha256;
+    this.keyType = canonical.keyType;
+    this.keySize = canonical.keySize;
     this.status = canonical.status;
     this.lastLoginAt = canonical.lastLoginAt;
     this.generatedPrivateKey = canonical.generatedPrivateKey;

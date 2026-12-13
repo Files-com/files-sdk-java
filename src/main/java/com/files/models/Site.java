@@ -2589,7 +2589,7 @@ public class Site implements ModelInterface {
   }
 
   /**
-   * Session expiry in minutes
+   * Session expiry in minutes, from 15 to 10080. Set to null to use the default.
    */
   @JsonProperty("session_expiry_minutes")
   public Long sessionExpiryMinutes;
@@ -3166,7 +3166,7 @@ public class Site implements ModelInterface {
    * <li>{@code file_activity_events_enabled} (Boolean): If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.</li>
    * <li>{@code username_display} (String): How usernames are displayed in the web UI. Can be `username_only`, `full_name_only`, `full_name_username`, `full_name_company`, or `full_name_username_company`.</li>
    * <li>{@code integration_centric_remote_server_admin_access} (String): Administrator access to user-owned Remote Servers in every Workspace: always_visible (default), never_visible, user_choice_default_visible, or user_choice_default_personal. Forced modes override owner preferences; choice modes use the preference or their default.</li>
-   * <li>{@code session_expiry_minutes} (Long): Session expiry in minutes</li>
+   * <li>{@code session_expiry_minutes} (Long): Session expiry in minutes, from 15 to 10080. Set to null to use the default.</li>
    * <li>{@code legacy_pairing_enabled} (Boolean): Allow legacy app pairing in all workspaces? Disabled for new sites; existing sites remain enabled until changed. Disabling blocks new pairing exchanges without revoking existing app credentials or affecting OAuth sign-in. Site administrators can re-enable it.</li>
    * <li>{@code ssl_required} (Boolean): Is SSL required?  Disabling this is insecure.</li>
    * <li>{@code ftp_tls_session_reuse_required} (Boolean): Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.</li>

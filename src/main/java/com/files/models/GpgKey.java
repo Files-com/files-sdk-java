@@ -268,6 +268,54 @@ public class GpgKey implements ModelInterface {
   }
 
   /**
+   * Key generation status. Only returned for generated keys.
+   */
+  @JsonProperty("status")
+  public String status;
+
+  /**
+   * Gets {@link #status}.
+   *
+   * @return the value of {@link #status}
+   */
+  public String getStatus() {
+    return status;
+  }
+
+  /**
+   * Sets {@link #status}.
+   *
+   * @param status the new value
+   */
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  /**
+   * Key generation error message. Only returned for generated keys.
+   */
+  @JsonProperty("status_message")
+  public String statusMessage;
+
+  /**
+   * Gets {@link #statusMessage}.
+   *
+   * @return the value of {@link #statusMessage}
+   */
+  public String getStatusMessage() {
+    return statusMessage;
+  }
+
+  /**
+   * Sets {@link #statusMessage}.
+   *
+   * @param statusMessage the new value
+   */
+  public void setStatusMessage(String statusMessage) {
+    this.statusMessage = statusMessage;
+  }
+
+  /**
    * MD5 hash of the GPG public key
    */
   @JsonProperty("public_key_md5")
@@ -556,6 +604,30 @@ public class GpgKey implements ModelInterface {
   }
 
   /**
+   * Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+   */
+  @JsonProperty("generate_key_type")
+  public String generateKeyType;
+
+  /**
+   * Gets {@link #generateKeyType}.
+   *
+   * @return the value of {@link #generateKeyType}
+   */
+  public String getGenerateKeyType() {
+    return generateKeyType;
+  }
+
+  /**
+   * Sets {@link #generateKeyType}.
+   *
+   * @param generateKeyType the new value
+   */
+  public void setGenerateKeyType(String generateKeyType) {
+    this.generateKeyType = generateKeyType;
+  }
+
+  /**
    * Updates this GpgKey. On success, this object's attributes are replaced by the server's response, which is also returned.
    * <p>Update GPG Key
    * <p>The parameters map may hold:</p>
@@ -625,6 +697,8 @@ public class GpgKey implements ModelInterface {
     this.partnerId = canonical.partnerId;
     this.partnerName = canonical.partnerName;
     this.userId = canonical.userId;
+    this.status = canonical.status;
+    this.statusMessage = canonical.statusMessage;
     this.publicKeyMd5 = canonical.publicKeyMd5;
     this.privateKeyMd5 = canonical.privateKeyMd5;
     this.generatedPublicKey = canonical.generatedPublicKey;
@@ -637,6 +711,7 @@ public class GpgKey implements ModelInterface {
     this.generateKeypair = canonical.generateKeypair;
     this.generateFullName = canonical.generateFullName;
     this.generateEmail = canonical.generateEmail;
+    this.generateKeyType = canonical.generateKeyType;
   }
 
   /**
@@ -790,6 +865,7 @@ public class GpgKey implements ModelInterface {
    * <li>{@code generate_keypair} (Boolean): If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`</li>
    * <li>{@code generate_full_name} (String): Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.</li>
    * <li>{@code generate_email} (String): Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.</li>
+   * <li>{@code generate_key_type} (String): Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names

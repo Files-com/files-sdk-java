@@ -231,6 +231,7 @@ public final class GpgKeyOperations extends ResourceOperations {
    * <li>{@code generate_keypair} (Boolean): If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`</li>
    * <li>{@code generate_full_name} (String): Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.</li>
    * <li>{@code generate_email} (String): Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.</li>
+   * <li>{@code generate_key_type} (String): Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -287,6 +288,10 @@ public final class GpgKeyOperations extends ResourceOperations {
 
     if (parameters.containsKey("generate_email") && !(parameters.get("generate_email") instanceof String)) {
       throw new IllegalArgumentException("Bad parameter: generate_email must be of type String parameters[\"generate_email\"]");
+    }
+
+    if (parameters.containsKey("generate_key_type") && !(parameters.get("generate_key_type") instanceof String)) {
+      throw new IllegalArgumentException("Bad parameter: generate_key_type must be of type String parameters[\"generate_key_type\"]");
     }
 
     String apiPath = "/gpg_keys";

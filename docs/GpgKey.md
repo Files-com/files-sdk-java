@@ -11,6 +11,8 @@
   "partner_id": 1,
   "partner_name": "example",
   "user_id": 1,
+  "status": "complete",
+  "status_message": "Failed to generate keypair",
   "public_key_md5": "7f8bc1210b09b9ddf469e6b6b8920e76",
   "private_key_md5": "ab236cfe4a195f0226bc2e674afdd6b0",
   "generated_public_key": "7f8bc1210b09b9ddf469e6b6b8920e76",
@@ -26,6 +28,8 @@
 * `partner_id` / `partnerId`  (int64): Partner ID who owns this GPG Key, if applicable.
 * `partner_name` / `partnerName`  (string): Name of the Partner who owns this GPG Key, if applicable.
 * `user_id` / `userId`  (int64): User ID who owns this GPG Key, if applicable.
+* `status` / `status`  (string): Key generation status. Only returned for generated keys.
+* `status_message` / `statusMessage`  (string): Key generation error message. Only returned for generated keys.
 * `public_key_md5` / `publicKeyMd5`  (string): MD5 hash of the GPG public key
 * `private_key_md5` / `privateKeyMd5`  (string): MD5 hash of the GPG private key.
 * `generated_public_key` / `generatedPublicKey`  (string): GPG public key
@@ -38,6 +42,7 @@
 * `generate_keypair` / `generateKeypair`  (boolean): If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`
 * `generate_full_name` / `generateFullName`  (string): Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
 * `generate_email` / `generateEmail`  (string): Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+* `generate_key_type` / `generateKeyType`  (string): Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
 
 
 ---
@@ -91,6 +96,7 @@ parameters.put("generate_expires_at", "2025-06-19 12:00:00");
 parameters.put("generate_keypair", false);
 parameters.put("generate_full_name", "John Doe");
 parameters.put("generate_email", "jdoe@example.com");
+parameters.put("generate_key_type", "rsa");
 GpgKey gpgKey = GpgKey.create(parameters, null);
 ```
 
@@ -107,6 +113,7 @@ GpgKey gpgKey = GpgKey.create(parameters, null);
 * `generate_keypair` (Boolean): If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`
 * `generate_full_name` (String): Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
 * `generate_email` (String): Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+* `generate_key_type` (String): Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
 
 
 ---

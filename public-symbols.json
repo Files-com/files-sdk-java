@@ -5902,6 +5902,10 @@
           "field": "generateFullName",
           "getter": "getGenerateFullName"
         },
+        "generate_key_type": {
+          "field": "generateKeyType",
+          "getter": "getGenerateKeyType"
+        },
         "generate_keypair": {
           "field": "generateKeypair",
           "getter": "getGenerateKeypair"
@@ -5953,6 +5957,14 @@
         "public_key_md5": {
           "field": "publicKeyMd5",
           "getter": "getPublicKeyMd5"
+        },
+        "status": {
+          "field": "status",
+          "getter": "getStatus"
+        },
+        "status_message": {
+          "field": "statusMessage",
+          "getter": "getStatusMessage"
         },
         "user_id": {
           "field": "userId",

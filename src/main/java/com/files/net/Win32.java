@@ -17,7 +17,7 @@ import java.nio.file.Path;
 import java.util.Collections;
 import java.util.Map;
 
-// The Windows functions that WindowsDownloadStage uses, from kernel32 and advapi32, bound through
+// The Windows functions that downloads to a local path use, from kernel32 and advapi32, bound through
 // JNA's direct mapping, with the types and values of the Windows SDK's headers. Structures are laid
 // out by hand in native memory: each starts with a 32-bit field, which pointers then follow at the
 // alignment of a pointer.
@@ -136,6 +136,8 @@ final class Win32 {
 
     static native boolean CloseHandle(Pointer handle);
 
+    static native int GetFullPathNameW(WString fileName, int bufferLength, Pointer buffer, Pointer filePart);
+
     static native Pointer LocalFree(Pointer memory);
 
     static native Pointer GetCurrentThread();
@@ -189,6 +191,23 @@ final class Win32 {
       return new WString(text);
     }
     return new WString(text.startsWith("\\\\") ? "\\\\?\\UNC\\" + text.substring(2) : "\\\\?\\" + text);
+  }
+
+  // The full path that Windows resolves path to, as GetFullPathNameW gives it. A device's is in the
+  // \\.\ namespace, such as \\.\NUL.
+  static String fullPathName(String path) throws IOException {
+    WString name = new WString(path);
+    int length = Kernel32.GetFullPathNameW(name, 0, null, null);
+    if (length == 0) {
+      throw exception(path, lastError());
+    }
+    try (Memory buffer = new Memory(2L * length)) {
+      int written = Kernel32.GetFullPathNameW(name, length, buffer, null);
+      if (written == 0 || written >= length) {
+        throw exception(path, written == 0 ? lastError() : ERROR_INSUFFICIENT_BUFFER);
+      }
+      return buffer.getWideString(0);
+    }
   }
 
   // The token owner of the current thread, or of the process when the thread is not impersonating:

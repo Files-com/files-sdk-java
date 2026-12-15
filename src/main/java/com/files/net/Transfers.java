@@ -454,6 +454,7 @@ public final class Transfers {
    * {@link #download(File, Path, DownloadOptions)}.
    */
   public DownloadResult download(String remotePath, Path destination, DownloadOptions options) throws IOException {
+    DownloadStage.refuseDeviceName(destination);
     DownloadOptions settings = options != null ? options : DownloadOptions.defaults();
     HashMap<String, Object> callOptions = settings.callOptions();
     // One scope covers describing the file and downloading it, so its time limit is the whole
@@ -593,11 +594,14 @@ public final class Transfers {
    *     {@link DownloadOptions.Builder#replaceExisting} is false
    * @throws java.nio.file.AccessDeniedException if the destination cannot be written or belongs to
    *     another user
+   * @throws IllegalArgumentException if, on Windows, the destination's last component is a device name,
+   *     such as {@code NUL} or {@code COM1}, before anything is requested or created
    */
   public DownloadResult download(File file, Path destination, DownloadOptions options) throws IOException {
     if (file == null || destination == null) {
       throw new IllegalArgumentException("The file and the destination are required");
     }
+    DownloadStage.refuseDeviceName(destination);
     DownloadOptions settings = options != null ? options : DownloadOptions.defaults();
     if (settings.getCheckpointDirectory() != null && file.getPath() == null) {
       throw new IllegalArgumentException("A download that keeps a checkpoint needs the File's path, which names its checkpoint");

@@ -11,6 +11,8 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -59,6 +61,39 @@ abstract class DownloadStage implements AutoCloseable {
       throw NativeAccess.unavailable(e);
     }
     return PosixDownloadStage.create(destination);
+  }
+
+  // A name Windows reserves for a device, in any case, with any spaces after it, then anything after a
+  // dot or a colon, such as the extension in NUL.txt, which the group holds. The same pattern is in
+  // every Files.com SDK.
+  private static final Pattern WINDOWS_DEVICE_NAME = Pattern.compile(
+      "(?:CON|PRN|AUX|NUL|CONIN\\$|CONOUT\\$|(?:COM|LPT)[0-9¹²³]) *([.:].*)?", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+
+  // Throws IllegalArgumentException, on Windows, for a destination whose last component is a device
+  // name. A bare device name is always a device. One followed by a dot and more, such as NUL.txt, is
+  // a device on some Windows versions and a file on others, so Windows decides it. It resolves a
+  // device's path into the \\.\ namespace.
+  static void refuseDeviceName(Path destination) throws IOException {
+    if (destination == null || !os().startsWith("windows") || destination.getFileSystem() != FileSystems.getDefault()
+        || destination.getFileName() == null) {
+      return;
+    }
+    Matcher device = WINDOWS_DEVICE_NAME.matcher(destination.getFileName().toString());
+    if (!device.matches()) {
+      return;
+    }
+    if (device.group(1) != null) {
+      try {
+        Win32.requireAvailable();
+        if (!Win32.fullPathName(destination.toAbsolutePath().toString()).startsWith("\\\\.\\")) {
+          return;
+        }
+      } catch (LinkageError e) {
+        throw NativeAccess.unavailable(e);
+      }
+    }
+    throw new IllegalArgumentException("Bad parameter: \"" + destination + "\" is not a valid file name on this computer: Windows reserves \""
+        + destination.getFileName() + "\" for a device");
   }
 
   // Reopens the stage identity names, for a download to destination, an absolute path: null when its

@@ -1890,6 +1890,11 @@ and flushed to storage, and after confirming that the file is still the one the 
 its place meanwhile is never published, written or deleted. This flush makes the file's contents
 durable. It does not guarantee that the destination's directory entry survives a power loss.
 
+On Windows, a destination that ends in a name Windows reserves for a device, such as `NUL`, `CON` or `COM1`
+(and, on some Windows versions, a device name with an extension, such as `NUL.txt`), throws
+`IllegalArgumentException` before anything is requested or created. This applies to
+`File.saveAsLocalFile` too. Choose a valid Windows file name for the destination.
+
 A file larger than one part (`partSize`, 8 MiB by default) is first asked for its first part alone.
 Where the storage server's answer binds the download to one version of the file, with the file's
 size and a strong entity tag, the rest comes in parts, many at once, as for uploads (`concurrencyMode`

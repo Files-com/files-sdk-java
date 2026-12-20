@@ -276,6 +276,7 @@ public final class SiteOperations extends ResourceOperations {
    * <li>{@code users_can_create_api_keys} (Boolean): Allow users to create their own API keys?</li>
    * <li>{@code users_can_create_ssh_keys} (Boolean): Allow users to create their own SSH keys?</li>
    * <li>{@code show_user_notifications_log_in_link} (Boolean): Show log in link in user notifications?</li>
+   * <li>{@code exavault_api_available} (Boolean): Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.</li>
    * <li>{@code sftp_host_key_type} (String): Sftp Host Key Type</li>
    * <li>{@code active_sftp_host_key_id} (Long): Id of the currently selected custom SFTP Host Key</li>
    * <li>{@code active_sftp_host_key_ids} (Long[]): Ids of the selected custom SFTP Host Keys</li>
@@ -825,6 +826,10 @@ public final class SiteOperations extends ResourceOperations {
 
     if (parameters.containsKey("show_user_notifications_log_in_link") && !(parameters.get("show_user_notifications_log_in_link") instanceof Boolean)) {
       throw new IllegalArgumentException("Bad parameter: show_user_notifications_log_in_link must be of type Boolean parameters[\"show_user_notifications_log_in_link\"]");
+    }
+
+    if (parameters.containsKey("exavault_api_available") && !(parameters.get("exavault_api_available") instanceof Boolean)) {
+      throw new IllegalArgumentException("Bad parameter: exavault_api_available must be of type Boolean parameters[\"exavault_api_available\"]");
     }
 
     if (parameters.containsKey("sftp_host_key_type") && !(parameters.get("sftp_host_key_type") instanceof String)) {

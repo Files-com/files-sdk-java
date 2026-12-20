@@ -10886,6 +10886,10 @@
           "field": "enforceParentSiteUserIpRestrictions",
           "getter": "getEnforceParentSiteUserIpRestrictions"
         },
+        "exavault_api_available": {
+          "field": "exavaultApiAvailable",
+          "getter": "getExavaultApiAvailable"
+        },
         "fedramp": {
           "field": "fedramp",
           "getter": "getFedramp"

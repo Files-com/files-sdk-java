@@ -17,7 +17,6 @@ import com.files.ListIterator;
 import com.files.net.ClientRuntime;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 
@@ -54,12 +53,11 @@ public class SiteSubdomainRedirect implements ModelInterface {
   }
 
   // One mapper for every SiteSubdomainRedirect, built once: a configured Jackson mapper is safe to share
-  // between threads, and it uses a copy of its date format each time it reads or writes a date.
+  // between threads.
   private static final ObjectMapper MAPPER = JsonMapper
       .builder()
       .disable(MapperFeature.CAN_OVERRIDE_ACCESS_MODIFIERS)
       .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-      .defaultDateFormat(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssX"))
       .addModule(new SimpleModule().addSerializer(BigDecimal.class, ToStringSerializer.instance))
       .build();
 

@@ -497,13 +497,38 @@ public class FilesApiTest {
   }
 
   @Test
-  public void saveTreatsOnlyAServerAssignedIdAsAnExistingRecord() throws IOException {
-    // A path says where a new file goes, so saving a File creates it even though the path is set.
+  public void saveCreatesAFileWithAnActionAndUpdatesOnlyRecordsThatCanBeUpdated() throws IOException {
     wireMockServer.stubFor(post(urlEqualTo("/api/rest/v1/files/report.txt")).willReturn(okJson("{}")));
+    wireMockServer.stubFor(patch(urlEqualTo("/api/rest/v1/files/report.txt"))
+        .willReturn(okJson("{\"path\":\"report.txt\",\"size\":5}")));
     HashMap<String, Object> fileAttributes = new HashMap<>();
     fileAttributes.put("path", "report.txt");
-    new File(fileAttributes).save();
-    wireMockServer.verify(1, postRequestedFor(urlEqualTo("/api/rest/v1/files/report.txt")));
+    fileAttributes.put("custom_metadata", Collections.singletonMap("department", "finance"));
+    File file = new File(fileAttributes);
+    file.save();
+    assertEquals(Long.valueOf(5), file.getSize());
+    // The priority color was never set, so it is left out rather than sent as null, which would clear it.
+    wireMockServer.verify(1, patchRequestedFor(urlEqualTo("/api/rest/v1/files/report.txt"))
+        .withRequestBody(equalToJson("{\"path\":\"report.txt\",\"custom_metadata\":{\"department\":\"finance\"}}")));
+
+    // Once its action has completed an upload, saving the file again updates it. Dates keep their exact time.
+    fileAttributes.put("action", "end");
+    fileAttributes.put("provided_mtime", "2026-01-01T00:00:00+0000");
+    TimeZone timeZone = TimeZone.getDefault();
+    TimeZone.setDefault(TimeZone.getTimeZone("Asia/Kolkata"));
+    try {
+      File upload = new File(fileAttributes);
+      upload.save();
+      upload.setPriorityColor("red");
+      upload.save();
+    } finally {
+      TimeZone.setDefault(timeZone);
+    }
+    wireMockServer.verify(1, postRequestedFor(urlEqualTo("/api/rest/v1/files/report.txt"))
+        .withRequestBody(matchingJsonPath("$.action", equalTo("end"))));
+    wireMockServer.verify(1, patchRequestedFor(urlEqualTo("/api/rest/v1/files/report.txt"))
+        .withRequestBody(equalToJson("{\"path\":\"report.txt\",\"custom_metadata\":{\"department\":\"finance\"},"
+            + "\"provided_mtime\":\"2026-01-01T05:30:00+05:30\",\"priority_color\":\"red\"}")));
 
     // Permissions cannot be updated, so saving one that already exists must not create a duplicate.
     HashMap<String, Object> permissionAttributes = new HashMap<>();
@@ -515,7 +540,7 @@ public class FilesApiTest {
     } catch (UnsupportedOperationException expected) {
       // No request is sent.
     }
-    assertEquals(1, wireMockServer.getAllServeEvents().size());
+    assertEquals(3, wireMockServer.getAllServeEvents().size());
   }
 
   @Test

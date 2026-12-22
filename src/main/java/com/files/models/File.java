@@ -61,12 +61,11 @@ public class File implements ModelInterface {
   }
 
   // One mapper for every File, built once: a configured Jackson mapper is safe to share
-  // between threads, and it uses a copy of its date format each time it reads or writes a date.
+  // between threads.
   private static final ObjectMapper MAPPER = JsonMapper
       .builder()
       .disable(MapperFeature.CAN_OVERRIDE_ACCESS_MODIFIERS)
       .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-      .defaultDateFormat(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssX"))
       .addModule(new SimpleModule().addSerializer(BigDecimal.class, ToStringSerializer.instance))
       .build();
 
@@ -1973,18 +1972,31 @@ public class File implements ModelInterface {
 
 
   /**
-   * Creates this File from its current attributes.
+   * Saves this File: creates it when it has an action, and otherwise updates it.
    */
   public void save() throws IOException {
     HashMap<String, Object> parameters = saveParameters();
-    filesClient().files().create(parameters, this.options);
+    if (parameters.get("action") == null) {
+      // A response leaves out attributes such as priority_color, and sending one as null would clear it.
+      parameters.values().removeIf(value -> value == null);
+      update(parameters);
+    } else {
+      FileUploadPart created = filesClient().files().create(parameters, this.options);
+      // Completing an upload answers without an action, so the next save updates the file.
+      this.action = created.getAction();
+      if (created.getPath() != null) {
+        this.path = created.getPath();
+      }
+    }
   }
 
   // Save sends the attributes in their JSON form, so dates, for example, become the API's date
   // text. Where an operation validates a parameter as a Java array, file, or exact decimal instead,
   // the attribute's own value is sent, and an array for a string parameter is comma-delimited.
   private HashMap<String, Object> saveParameters() throws JsonProcessingException {
-    return ModelUtils.toParameterMap(MAPPER.writeValueAsString(this));
+    return ModelUtils.toParameterMap(MAPPER
+        .writer(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX"))
+        .writeValueAsString(this));
   }
 
   // Replaces every attribute with the server's representation of this record after a successful

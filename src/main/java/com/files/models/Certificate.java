@@ -55,12 +55,11 @@ public class Certificate implements ModelInterface {
   }
 
   // One mapper for every Certificate, built once: a configured Jackson mapper is safe to share
-  // between threads, and it uses a copy of its date format each time it reads or writes a date.
+  // between threads.
   private static final ObjectMapper MAPPER = JsonMapper
       .builder()
       .disable(MapperFeature.CAN_OVERRIDE_ACCESS_MODIFIERS)
       .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-      .defaultDateFormat(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssX"))
       .addModule(new SimpleModule().addSerializer(BigDecimal.class, ToStringSerializer.instance))
       .build();
 
@@ -848,7 +847,9 @@ public class Certificate implements ModelInterface {
   // text. Where an operation validates a parameter as a Java array, file, or exact decimal instead,
   // the attribute's own value is sent, and an array for a string parameter is comma-delimited.
   private HashMap<String, Object> saveParameters() throws JsonProcessingException {
-    HashMap<String, Object> parameters = ModelUtils.toParameterMap(MAPPER.writeValueAsString(this));
+    HashMap<String, Object> parameters = ModelUtils.toParameterMap(MAPPER
+        .writer(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX"))
+        .writeValueAsString(this));
     if (this.certificateExtraDomains != null) {
       parameters.put("certificate_extra_domains", this.certificateExtraDomains);
     }

@@ -7533,6 +7533,10 @@
           "field": "partnerChannelTemplateId",
           "getter": "getPartnerChannelTemplateId"
         },
+        "partner_channel_template_ids": {
+          "field": "partnerChannelTemplateIds",
+          "getter": "getPartnerChannelTemplateIds"
+        },
         "partnership_role": {
           "field": "partnershipRole",
           "getter": "getPartnershipRole"

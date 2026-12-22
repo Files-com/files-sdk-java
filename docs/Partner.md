@@ -30,6 +30,10 @@
     3
   ],
   "partner_channel_template_id": 1,
+  "partner_channel_template_ids": [
+    1,
+    2
+  ],
   "partnership_role": "host",
   "responsible_group_id": 1,
   "responsible_user_id": 1,
@@ -57,7 +61,8 @@
 * `name` / `name`  (string): The name of the Partner.
 * `notes` / `notes`  (string): Notes about this Partner.
 * `partner_admin_ids` / `partnerAdminIds`  (array(int64)): Array of User IDs that are Partner Admins for this Partner.
-* `partner_channel_template_id` / `partnerChannelTemplateId`  (int64): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` / `partnerChannelTemplateId`  (int64): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` / `partnerChannelTemplateIds`  (array(int64)): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `partnership_role` / `partnershipRole`  (string): This site's role for this Partner in Connected Sites relationships. `host` is a Partner this site configured. `guest` is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. `host_and_guest` is a configured Partner that is also the guest side of a connection. Promote a `guest` Partner by setting this to `host_and_guest` together with a `root_folder`.
 * `responsible_group_id` / `responsibleGroupId`  (int64): ID of the Group responsible for this Partner.
 * `responsible_user_id` / `responsibleUserId`  (int64): ID of the User responsible for this Partner.
@@ -113,6 +118,7 @@ parameters.put("allow_user_creation", false);
 parameters.put("cc_emails_to_responsible_party", false);
 parameters.put("notes", "This is a note about the partner.");
 parameters.put("partner_channel_template_id", 1L);
+parameters.put("partner_channel_template_ids", new Long[] {1L, 2L});
 parameters.put("responsible_group_id", 1L);
 parameters.put("responsible_user_id", 1L);
 parameters.put("show_partner_channel_home_page", false);
@@ -133,7 +139,8 @@ Partner partner = Partner.create(parameters, null);
 * `allow_user_creation` (Boolean): Allow Partner Admins to create users.
 * `cc_emails_to_responsible_party` (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 * `notes` (String): Notes about this Partner.
-* `partner_channel_template_id` (Long): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` (Long): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` (Long[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `responsible_group_id` (Long): ID of the Group responsible for this Partner.
 * `responsible_user_id` (Long): ID of the User responsible for this Partner.
 * `show_partner_channel_home_page` (Boolean): Show Partner users a simplified home page built from this Partner's Channels.
@@ -158,6 +165,7 @@ parameters.put("allow_user_creation", false);
 parameters.put("cc_emails_to_responsible_party", false);
 parameters.put("notes", "This is a note about the partner.");
 parameters.put("partner_channel_template_id", 1L);
+parameters.put("partner_channel_template_ids", new Long[] {1L, 2L});
 parameters.put("responsible_group_id", 1L);
 parameters.put("responsible_user_id", 1L);
 parameters.put("show_partner_channel_home_page", false);
@@ -179,7 +187,8 @@ Partner partner = Partner.update(1L, parameters, null);
 * `allow_user_creation` (Boolean): Allow Partner Admins to create users.
 * `cc_emails_to_responsible_party` (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 * `notes` (String): Notes about this Partner.
-* `partner_channel_template_id` (Long): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` (Long): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` (Long[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `responsible_group_id` (Long): ID of the Group responsible for this Partner.
 * `responsible_user_id` (Long): ID of the User responsible for this Partner.
 * `show_partner_channel_home_page` (Boolean): Show Partner users a simplified home page built from this Partner's Channels.
@@ -219,6 +228,7 @@ parameters.put("allow_user_creation", false);
 parameters.put("cc_emails_to_responsible_party", false);
 parameters.put("notes", "This is a note about the partner.");
 parameters.put("partner_channel_template_id", 1L);
+parameters.put("partner_channel_template_ids", new Long[] {1L, 2L});
 parameters.put("responsible_group_id", 1L);
 parameters.put("responsible_user_id", 1L);
 parameters.put("show_partner_channel_home_page", false);
@@ -240,7 +250,8 @@ Partner result = partner.update(parameters);
 * `allow_user_creation` (Boolean): Allow Partner Admins to create users.
 * `cc_emails_to_responsible_party` (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 * `notes` (String): Notes about this Partner.
-* `partner_channel_template_id` (Long): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` (Long): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` (Long[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `responsible_group_id` (Long): ID of the Group responsible for this Partner.
 * `responsible_user_id` (Long): ID of the User responsible for this Partner.
 * `show_partner_channel_home_page` (Boolean): Show Partner users a simplified home page built from this Partner's Channels.

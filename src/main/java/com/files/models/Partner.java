@@ -411,7 +411,7 @@ public class Partner implements ModelInterface {
   }
 
   /**
-   * ID of the Partner Channel Template assigned to this Partner.
+   * First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
    */
   @JsonProperty("partner_channel_template_id")
   public Long partnerChannelTemplateId;
@@ -432,6 +432,30 @@ public class Partner implements ModelInterface {
    */
   public void setPartnerChannelTemplateId(Long partnerChannelTemplateId) {
     this.partnerChannelTemplateId = partnerChannelTemplateId;
+  }
+
+  /**
+   * IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+   */
+  @JsonProperty("partner_channel_template_ids")
+  public Long[] partnerChannelTemplateIds;
+
+  /**
+   * Gets {@link #partnerChannelTemplateIds}.
+   *
+   * @return the value of {@link #partnerChannelTemplateIds}
+   */
+  public Long[] getPartnerChannelTemplateIds() {
+    return partnerChannelTemplateIds;
+  }
+
+  /**
+   * Sets {@link #partnerChannelTemplateIds}.
+   *
+   * @param partnerChannelTemplateIds the new value
+   */
+  public void setPartnerChannelTemplateIds(Long[] partnerChannelTemplateIds) {
+    this.partnerChannelTemplateIds = partnerChannelTemplateIds;
   }
 
   /**
@@ -615,7 +639,8 @@ public class Partner implements ModelInterface {
    * <li>{@code allow_user_creation} (Boolean): Allow Partner Admins to create users.</li>
    * <li>{@code cc_emails_to_responsible_party} (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.</li>
    * <li>{@code notes} (String): Notes about this Partner.</li>
-   * <li>{@code partner_channel_template_id} (Long): ID of the Partner Channel Template assigned to this Partner.</li>
+   * <li>{@code partner_channel_template_id} (Long): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.</li>
+   * <li>{@code partner_channel_template_ids} (Long[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.</li>
    * <li>{@code responsible_group_id} (Long): ID of the Group responsible for this Partner.</li>
    * <li>{@code responsible_user_id} (Long): ID of the User responsible for this Partner.</li>
    * <li>{@code show_partner_channel_home_page} (Boolean): Show Partner users a simplified home page built from this Partner's Channels.</li>
@@ -670,7 +695,11 @@ public class Partner implements ModelInterface {
   // text. Where an operation validates a parameter as a Java array, file, or exact decimal instead,
   // the attribute's own value is sent, and an array for a string parameter is comma-delimited.
   private HashMap<String, Object> saveParameters() throws JsonProcessingException {
-    return ModelUtils.toParameterMap(MAPPER.writeValueAsString(this));
+    HashMap<String, Object> parameters = ModelUtils.toParameterMap(MAPPER.writeValueAsString(this));
+    if (this.partnerChannelTemplateIds != null) {
+      parameters.put("partner_channel_template_ids", this.partnerChannelTemplateIds);
+    }
+    return parameters;
   }
 
   // Replaces every attribute with the server's representation of this record after a successful
@@ -690,6 +719,7 @@ public class Partner implements ModelInterface {
     this.notes = canonical.notes;
     this.partnerAdminIds = canonical.partnerAdminIds;
     this.partnerChannelTemplateId = canonical.partnerChannelTemplateId;
+    this.partnerChannelTemplateIds = canonical.partnerChannelTemplateIds;
     this.partnershipRole = canonical.partnershipRole;
     this.responsibleGroupId = canonical.responsibleGroupId;
     this.responsibleUserId = canonical.responsibleUserId;
@@ -842,7 +872,8 @@ public class Partner implements ModelInterface {
    * <li>{@code allow_user_creation} (Boolean): Allow Partner Admins to create users.</li>
    * <li>{@code cc_emails_to_responsible_party} (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.</li>
    * <li>{@code notes} (String): Notes about this Partner.</li>
-   * <li>{@code partner_channel_template_id} (Long): ID of the Partner Channel Template assigned to this Partner.</li>
+   * <li>{@code partner_channel_template_id} (Long): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.</li>
+   * <li>{@code partner_channel_template_ids} (Long[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.</li>
    * <li>{@code responsible_group_id} (Long): ID of the Group responsible for this Partner.</li>
    * <li>{@code responsible_user_id} (Long): ID of the User responsible for this Partner.</li>
    * <li>{@code show_partner_channel_home_page} (Boolean): Show Partner users a simplified home page built from this Partner's Channels.</li>
@@ -900,7 +931,8 @@ public class Partner implements ModelInterface {
    * <li>{@code allow_user_creation} (Boolean): Allow Partner Admins to create users.</li>
    * <li>{@code cc_emails_to_responsible_party} (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.</li>
    * <li>{@code notes} (String): Notes about this Partner.</li>
-   * <li>{@code partner_channel_template_id} (Long): ID of the Partner Channel Template assigned to this Partner.</li>
+   * <li>{@code partner_channel_template_id} (Long): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.</li>
+   * <li>{@code partner_channel_template_ids} (Long[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.</li>
    * <li>{@code responsible_group_id} (Long): ID of the Group responsible for this Partner.</li>
    * <li>{@code responsible_user_id} (Long): ID of the User responsible for this Partner.</li>
    * <li>{@code show_partner_channel_home_page} (Boolean): Show Partner users a simplified home page built from this Partner's Channels.</li>

@@ -194,7 +194,7 @@ public class As2Partner implements ModelInterface {
   }
 
   /**
-   * Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+   * Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
    */
   @JsonProperty("uri")
   public String uri;
@@ -663,7 +663,7 @@ public class As2Partner implements ModelInterface {
    * <li>{@code default_mime_type} (String): Default mime type of the file attached to the encrypted message</li>
    * <li>{@code additional_http_headers} (Object): Additional HTTP Headers for outgoing message sent to this partner.</li>
    * <li>{@code name} (String): The partner's formal AS2 name.</li>
-   * <li>{@code uri} (String): Public URI where we will send the AS2 messages (via HTTP/HTTPS).</li>
+   * <li>{@code uri} (String): Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.</li>
    * <li>{@code public_certificate} (String): Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.</li>
    * <li>{@code pkcs12} (String): Base64-encoded PKCS#12 (.pfx or .p12) file containing the partner's public certificate. Provide this instead of public_certificate. Any private key in the file is discarded. A public-only file must contain exactly one certificate.</li>
    * <li>{@code pkcs12_password} (String): Password for pkcs12. The file and password are used only for import; the extracted public certificate is stored as PEM.</li>
@@ -892,7 +892,7 @@ public class As2Partner implements ModelInterface {
    * <li>{@code additional_http_headers} (Object): Additional HTTP Headers for outgoing message sent to this partner.</li>
    * <li>{@code as2_station_id} (Long): Required. ID of the AS2 Station associated with this partner.</li>
    * <li>{@code name} (String): Required. The partner's formal AS2 name.</li>
-   * <li>{@code uri} (String): Required. Public URI where we will send the AS2 messages (via HTTP/HTTPS).</li>
+   * <li>{@code uri} (String): Required. Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.</li>
    * <li>{@code public_certificate} (String): Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.</li>
    * <li>{@code pkcs12} (String): Base64-encoded PKCS#12 (.pfx or .p12) file containing the partner's public certificate. Provide this instead of public_certificate. Any private key in the file is discarded. A public-only file must contain exactly one certificate.</li>
    * <li>{@code pkcs12_password} (String): Password for pkcs12. The file and password are used only for import; the extracted public certificate is stored as PEM.</li>
@@ -947,7 +947,7 @@ public class As2Partner implements ModelInterface {
    * <li>{@code default_mime_type} (String): Default mime type of the file attached to the encrypted message</li>
    * <li>{@code additional_http_headers} (Object): Additional HTTP Headers for outgoing message sent to this partner.</li>
    * <li>{@code name} (String): The partner's formal AS2 name.</li>
-   * <li>{@code uri} (String): Public URI where we will send the AS2 messages (via HTTP/HTTPS).</li>
+   * <li>{@code uri} (String): Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.</li>
    * <li>{@code public_certificate} (String): Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.</li>
    * <li>{@code pkcs12} (String): Base64-encoded PKCS#12 (.pfx or .p12) file containing the partner's public certificate. Provide this instead of public_certificate. Any private key in the file is discarded. A public-only file must contain exactly one certificate.</li>
    * <li>{@code pkcs12_password} (String): Password for pkcs12. The file and password are used only for import; the extracted public certificate is stored as PEM.</li>

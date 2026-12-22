@@ -96,7 +96,7 @@
 * `id` / `id`  (int64): Remote Server ID
 * `disabled` / `disabled`  (boolean): If true, this Remote Server is disabled. Updating it clears this flag, except for retired Agent v1 records, which remain disabled.
 * `authentication_method` / `authenticationMethod`  (string): Type of authentication method to use
-* `hostname` / `hostname`  (string): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+* `hostname` / `hostname`  (string): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 * `remote_home_path` / `remoteHomePath`  (string): Initial home folder on remote server
 * `upload_staging_path` / `uploadStagingPath`  (string): Upload staging path.  Applies to SFTP only.  If a path is provided here, files will first be uploaded to this path on the remote folder and the moved into the final correct path via an SFTP move command.  This is required by some remote MFT systems to emulate atomic uploads, which are otherwise not supoprted by SFTP.
 * `allow_relative_paths` / `allowRelativePaths`  (boolean): Allow relative paths in SFTP. If true, paths will not be forced to be absolute, allowing operations relative to the user's home directory.
@@ -142,15 +142,15 @@
 * `sharepoint_app_authentication` / `sharepointAppAuthentication`  (boolean): SharePoint: If true, this remote server uses Microsoft Entra app-only authentication.
 * `sharepoint_app_credential_type` / `sharepointAppCredentialType`  (string): SharePoint: App-only credential type. Either secret or certificate.
 * `sharepoint_site_url` / `sharepointSiteUrl`  (string): SharePoint: Site URL to scope app-only authentication to a single site. Leave blank to browse all sites.
-* `azure_blob_storage_account` / `azureBlobStorageAccount`  (string): Azure Blob Storage: Account name
+* `azure_blob_storage_account` / `azureBlobStorageAccount`  (string): Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 * `azure_blob_storage_container` / `azureBlobStorageContainer`  (string): Azure Blob Storage: Container name
 * `azure_blob_storage_hierarchical_namespace` / `azureBlobStorageHierarchicalNamespace`  (boolean): Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-* `azure_blob_storage_dns_suffix` / `azureBlobStorageDnsSuffix`  (string): Azure Blob Storage: Custom DNS suffix
-* `azure_files_storage_account` / `azureFilesStorageAccount`  (string): Azure Files: Storage Account name
+* `azure_blob_storage_dns_suffix` / `azureBlobStorageDnsSuffix`  (string): Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
+* `azure_files_storage_account` / `azureFilesStorageAccount`  (string): Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
 * `azure_files_storage_share_name` / `azureFilesStorageShareName`  (string): Azure Files:  Storage Share name
-* `azure_files_storage_dns_suffix` / `azureFilesStorageDnsSuffix`  (string): Azure Files: Custom DNS suffix
+* `azure_files_storage_dns_suffix` / `azureFilesStorageDnsSuffix`  (string): Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 * `s3_compatible_bucket` / `s3CompatibleBucket`  (string): S3-compatible: Bucket name
-* `s3_compatible_endpoint` / `s3CompatibleEndpoint`  (string): S3-compatible: endpoint
+* `s3_compatible_endpoint` / `s3CompatibleEndpoint`  (string): S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `s3_compatible_region` / `s3CompatibleRegion`  (string): S3-compatible: region
 * `s3_compatible_virtual_hosted_style` / `s3CompatibleVirtualHostedStyle`  (boolean): S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
 * `s3_compatible_access_key` / `s3CompatibleAccessKey`  (string): S3-compatible: Access Key
@@ -164,13 +164,13 @@
 * `files_agent_latest_version` / `filesAgentLatestVersion`  (string): Latest available Files Agent version
 * `files_agent_supports_push_updates` / `filesAgentSupportsPushUpdates`  (boolean): Files Agent supports receiving push updates
 * `direct_transfer_available` / `directTransferAvailable`  (boolean): Whether the Files Agent Proxy recently validated a direct transfer connection. `true` means a direct connection was recently validated (actual availability can vary by client network), `false` means direct transfers are enabled but not currently available, and `null` means direct transfers are disabled or unsupported. Only provided for a connected Files Agent when showing a single Remote Server.
-* `outbound_agent_id` / `outboundAgentId`  (int64): Route traffic to outbound on a files-agent
+* `outbound_agent_id` / `outboundAgentId`  (int64): Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 * `filebase_bucket` / `filebaseBucket`  (string): Filebase: Bucket name
 * `filebase_access_key` / `filebaseAccessKey`  (string): Filebase: Access Key.
 * `files_api_key_prefix` / `filesApiKeyPrefix`  (string): Files.com direct link: paired API key prefix.
 * `cloudflare_bucket` / `cloudflareBucket`  (string): Cloudflare: Bucket name
 * `cloudflare_access_key` / `cloudflareAccessKey`  (string): Cloudflare: Access Key.
-* `cloudflare_endpoint` / `cloudflareEndpoint`  (string): Cloudflare: endpoint
+* `cloudflare_endpoint` / `cloudflareEndpoint`  (string): Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `dropbox_teams` / `dropboxTeams`  (boolean): Dropbox: If true, list Team folders in root?
 * `linode_bucket` / `linodeBucket`  (string): Linode: Bucket name
 * `linode_access_key` / `linodeAccessKey`  (string): Linode: Access Key
@@ -363,19 +363,19 @@ RemoteServer remoteServer = RemoteServer.create(parameters, null);
 * `wasabi_secret_key` (String): Wasabi: Secret Key
 * `allow_relative_paths` (Boolean): Allow relative paths in SFTP. If true, paths will not be forced to be absolute, allowing operations relative to the user's home directory.
 * `aws_access_key` (String): AWS Access Key.
-* `azure_blob_storage_account` (String): Azure Blob Storage: Account name
+* `azure_blob_storage_account` (String): Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 * `azure_blob_storage_container` (String): Azure Blob Storage: Container name
-* `azure_blob_storage_dns_suffix` (String): Azure Blob Storage: Custom DNS suffix
+* `azure_blob_storage_dns_suffix` (String): Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 * `azure_blob_storage_hierarchical_namespace` (Boolean): Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-* `azure_files_storage_account` (String): Azure Files: Storage Account name
-* `azure_files_storage_dns_suffix` (String): Azure Files: Custom DNS suffix
+* `azure_files_storage_account` (String): Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+* `azure_files_storage_dns_suffix` (String): Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 * `azure_files_storage_share_name` (String): Azure Files:  Storage Share name
 * `backblaze_b2_bucket` (String): Backblaze B2 Cloud Storage: Bucket name
 * `backblaze_b2_s3_endpoint` (String): Backblaze B2 Cloud Storage: S3 Endpoint
 * `buffer_uploads` (String): If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
 * `cloudflare_access_key` (String): Cloudflare: Access Key.
 * `cloudflare_bucket` (String): Cloudflare: Bucket name
-* `cloudflare_endpoint` (String): Cloudflare: endpoint
+* `cloudflare_endpoint` (String): Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `description` (String): Internal description for your reference
 * `dropbox_teams` (Boolean): Dropbox: If true, list Team folders in root?
 * `enable_dedicated_ips` (Boolean): `true` if remote server only accepts connections from dedicated IPs
@@ -385,14 +385,14 @@ RemoteServer remoteServer = RemoteServer.create(parameters, null);
 * `files_agent_permission_set` (String): Agent file permissions: `read_only`, `write_only`, or `read_write`. Files.com writes this value as `permission_set` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the permissions in its local configuration file, controlled by the host's system administrator, and reports them at registration, replacing the stored value.
 * `files_agent_root` (String): Agent local root path. Files.com writes this value as `root` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the root in its local configuration file, controlled by the host's system administrator, and reports it at registration, replacing the stored value.
 * `files_agent_version` (String): Files.com Agent version reported by the Agent at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not update the running Agent.
-* `outbound_agent_id` (Long): Route traffic to outbound on a files-agent
+* `outbound_agent_id` (Long): Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 * `custom_domain_id` (Long): Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
 * `google_cloud_storage_authentication_method` (String): Google Cloud Storage: Authentication method. Can be json, hmac, or oauth.
 * `google_cloud_storage_bucket` (String): Google Cloud Storage: Bucket Name
 * `google_cloud_storage_oauth_scope` (String): Google Cloud Storage: OAuth scope. Can be https://www.googleapis.com/auth/devstorage.read_only or https://www.googleapis.com/auth/devstorage.read_write.
 * `google_cloud_storage_project_id` (String): Google Cloud Storage: Project ID
 * `google_cloud_storage_s3_compatible_access_key` (String): Google Cloud Storage: S3-compatible Access Key.
-* `hostname` (String): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+* `hostname` (String): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 * `linode_access_key` (String): Linode: Access Key
 * `linode_bucket` (String): Linode: Bucket name
 * `linode_region` (String): Linode: region
@@ -408,7 +408,7 @@ RemoteServer remoteServer = RemoteServer.create(parameters, null);
 * `s3_bucket` (String): S3 bucket name
 * `s3_compatible_access_key` (String): S3-compatible: Access Key
 * `s3_compatible_bucket` (String): S3-compatible: Bucket name
-* `s3_compatible_endpoint` (String): S3-compatible: endpoint
+* `s3_compatible_endpoint` (String): S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `s3_compatible_region` (String): S3-compatible: region
 * `s3_compatible_virtual_hosted_style` (Boolean): S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
 * `s3_kms_key_id` (String): ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.
@@ -541,19 +541,19 @@ RemoteServer remoteServer = RemoteServer.update(1L, parameters, null);
 * `wasabi_secret_key` (String): Wasabi: Secret Key
 * `allow_relative_paths` (Boolean): Allow relative paths in SFTP. If true, paths will not be forced to be absolute, allowing operations relative to the user's home directory.
 * `aws_access_key` (String): AWS Access Key.
-* `azure_blob_storage_account` (String): Azure Blob Storage: Account name
+* `azure_blob_storage_account` (String): Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 * `azure_blob_storage_container` (String): Azure Blob Storage: Container name
-* `azure_blob_storage_dns_suffix` (String): Azure Blob Storage: Custom DNS suffix
+* `azure_blob_storage_dns_suffix` (String): Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 * `azure_blob_storage_hierarchical_namespace` (Boolean): Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-* `azure_files_storage_account` (String): Azure Files: Storage Account name
-* `azure_files_storage_dns_suffix` (String): Azure Files: Custom DNS suffix
+* `azure_files_storage_account` (String): Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+* `azure_files_storage_dns_suffix` (String): Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 * `azure_files_storage_share_name` (String): Azure Files:  Storage Share name
 * `backblaze_b2_bucket` (String): Backblaze B2 Cloud Storage: Bucket name
 * `backblaze_b2_s3_endpoint` (String): Backblaze B2 Cloud Storage: S3 Endpoint
 * `buffer_uploads` (String): If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
 * `cloudflare_access_key` (String): Cloudflare: Access Key.
 * `cloudflare_bucket` (String): Cloudflare: Bucket name
-* `cloudflare_endpoint` (String): Cloudflare: endpoint
+* `cloudflare_endpoint` (String): Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `description` (String): Internal description for your reference
 * `dropbox_teams` (Boolean): Dropbox: If true, list Team folders in root?
 * `enable_dedicated_ips` (Boolean): `true` if remote server only accepts connections from dedicated IPs
@@ -563,14 +563,14 @@ RemoteServer remoteServer = RemoteServer.update(1L, parameters, null);
 * `files_agent_permission_set` (String): Agent file permissions: `read_only`, `write_only`, or `read_write`. Files.com writes this value as `permission_set` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the permissions in its local configuration file, controlled by the host's system administrator, and reports them at registration, replacing the stored value.
 * `files_agent_root` (String): Agent local root path. Files.com writes this value as `root` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the root in its local configuration file, controlled by the host's system administrator, and reports it at registration, replacing the stored value.
 * `files_agent_version` (String): Files.com Agent version reported by the Agent at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not update the running Agent.
-* `outbound_agent_id` (Long): Route traffic to outbound on a files-agent
+* `outbound_agent_id` (Long): Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 * `custom_domain_id` (Long): Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
 * `google_cloud_storage_authentication_method` (String): Google Cloud Storage: Authentication method. Can be json, hmac, or oauth.
 * `google_cloud_storage_bucket` (String): Google Cloud Storage: Bucket Name
 * `google_cloud_storage_oauth_scope` (String): Google Cloud Storage: OAuth scope. Can be https://www.googleapis.com/auth/devstorage.read_only or https://www.googleapis.com/auth/devstorage.read_write.
 * `google_cloud_storage_project_id` (String): Google Cloud Storage: Project ID
 * `google_cloud_storage_s3_compatible_access_key` (String): Google Cloud Storage: S3-compatible Access Key.
-* `hostname` (String): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+* `hostname` (String): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 * `linode_access_key` (String): Linode: Access Key
 * `linode_bucket` (String): Linode: Bucket name
 * `linode_region` (String): Linode: region
@@ -586,7 +586,7 @@ RemoteServer remoteServer = RemoteServer.update(1L, parameters, null);
 * `s3_bucket` (String): S3 bucket name
 * `s3_compatible_access_key` (String): S3-compatible: Access Key
 * `s3_compatible_bucket` (String): S3-compatible: Bucket name
-* `s3_compatible_endpoint` (String): S3-compatible: endpoint
+* `s3_compatible_endpoint` (String): S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `s3_compatible_region` (String): S3-compatible: region
 * `s3_compatible_virtual_hosted_style` (Boolean): S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
 * `s3_kms_key_id` (String): ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.
@@ -749,19 +749,19 @@ RemoteServer result = remoteServer.update(parameters);
 * `wasabi_secret_key` (String): Wasabi: Secret Key
 * `allow_relative_paths` (Boolean): Allow relative paths in SFTP. If true, paths will not be forced to be absolute, allowing operations relative to the user's home directory.
 * `aws_access_key` (String): AWS Access Key.
-* `azure_blob_storage_account` (String): Azure Blob Storage: Account name
+* `azure_blob_storage_account` (String): Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 * `azure_blob_storage_container` (String): Azure Blob Storage: Container name
-* `azure_blob_storage_dns_suffix` (String): Azure Blob Storage: Custom DNS suffix
+* `azure_blob_storage_dns_suffix` (String): Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 * `azure_blob_storage_hierarchical_namespace` (Boolean): Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-* `azure_files_storage_account` (String): Azure Files: Storage Account name
-* `azure_files_storage_dns_suffix` (String): Azure Files: Custom DNS suffix
+* `azure_files_storage_account` (String): Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+* `azure_files_storage_dns_suffix` (String): Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 * `azure_files_storage_share_name` (String): Azure Files:  Storage Share name
 * `backblaze_b2_bucket` (String): Backblaze B2 Cloud Storage: Bucket name
 * `backblaze_b2_s3_endpoint` (String): Backblaze B2 Cloud Storage: S3 Endpoint
 * `buffer_uploads` (String): If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
 * `cloudflare_access_key` (String): Cloudflare: Access Key.
 * `cloudflare_bucket` (String): Cloudflare: Bucket name
-* `cloudflare_endpoint` (String): Cloudflare: endpoint
+* `cloudflare_endpoint` (String): Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `description` (String): Internal description for your reference
 * `dropbox_teams` (Boolean): Dropbox: If true, list Team folders in root?
 * `enable_dedicated_ips` (Boolean): `true` if remote server only accepts connections from dedicated IPs
@@ -771,14 +771,14 @@ RemoteServer result = remoteServer.update(parameters);
 * `files_agent_permission_set` (String): Agent file permissions: `read_only`, `write_only`, or `read_write`. Files.com writes this value as `permission_set` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the permissions in its local configuration file, controlled by the host's system administrator, and reports them at registration, replacing the stored value.
 * `files_agent_root` (String): Agent local root path. Files.com writes this value as `root` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the root in its local configuration file, controlled by the host's system administrator, and reports it at registration, replacing the stored value.
 * `files_agent_version` (String): Files.com Agent version reported by the Agent at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not update the running Agent.
-* `outbound_agent_id` (Long): Route traffic to outbound on a files-agent
+* `outbound_agent_id` (Long): Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 * `custom_domain_id` (Long): Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
 * `google_cloud_storage_authentication_method` (String): Google Cloud Storage: Authentication method. Can be json, hmac, or oauth.
 * `google_cloud_storage_bucket` (String): Google Cloud Storage: Bucket Name
 * `google_cloud_storage_oauth_scope` (String): Google Cloud Storage: OAuth scope. Can be https://www.googleapis.com/auth/devstorage.read_only or https://www.googleapis.com/auth/devstorage.read_write.
 * `google_cloud_storage_project_id` (String): Google Cloud Storage: Project ID
 * `google_cloud_storage_s3_compatible_access_key` (String): Google Cloud Storage: S3-compatible Access Key.
-* `hostname` (String): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+* `hostname` (String): Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 * `linode_access_key` (String): Linode: Access Key
 * `linode_bucket` (String): Linode: Bucket name
 * `linode_region` (String): Linode: region
@@ -794,7 +794,7 @@ RemoteServer result = remoteServer.update(parameters);
 * `s3_bucket` (String): S3 bucket name
 * `s3_compatible_access_key` (String): S3-compatible: Access Key
 * `s3_compatible_bucket` (String): S3-compatible: Bucket name
-* `s3_compatible_endpoint` (String): S3-compatible: endpoint
+* `s3_compatible_endpoint` (String): S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 * `s3_compatible_region` (String): S3-compatible: region
 * `s3_compatible_virtual_hosted_style` (Boolean): S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
 * `s3_kms_key_id` (String): ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.

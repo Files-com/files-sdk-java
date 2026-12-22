@@ -530,7 +530,7 @@
 * `site_header` / `siteHeader`  (string): Custom site header text for authenticated pages
 * `site_public_footer` / `sitePublicFooter`  (string): Custom site footer text for public pages
 * `site_public_header` / `sitePublicHeader`  (string): Custom site header text for public pages
-* `smtp_address` / `smtpAddress`  (string): SMTP server hostname or IP
+* `smtp_address` / `smtpAddress`  (string): SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
 * `smtp_authentication` / `smtpAuthentication`  (string): SMTP server authentication type
 * `smtp_from` / `smtpFrom`  (string): From address to use when mailing through custom SMTP
 * `smtp_port` / `smtpPort`  (int64): SMTP server port
@@ -977,7 +977,7 @@ Site site = Site.update(parameters, null);
 * `login_help_text` (String): Login help text
 * `use_dedicated_ips_for_smtp` (Boolean): If using custom SMTP, should we use dedicated IPs to deliver emails?
 * `email_footer_custom_text` (String): Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
-* `smtp_address` (String): SMTP server hostname or IP
+* `smtp_address` (String): SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
 * `smtp_authentication` (String): SMTP server authentication type
 * `smtp_from` (String): From address to use when mailing through custom SMTP
 * `smtp_username` (String): SMTP server username
@@ -1001,4 +1001,4 @@ Site site = Site.update(parameters, null);
 * `login_page_background_image_delete` (Boolean): If true, will delete the file stored in login_page_background_image
 * `disable_2fa_with_delay` (Boolean): If set to true, we will begin the process of disabling 2FA on this site.
 * `redirect_old_subdomain` (Boolean): If true, and if changing the site subdomain, then create a redirect from the previous Files.com subdomain to the new Files.com subdomain.
-* `smtp_password` (String): Password for SMTP server.
+* `smtp_password` (String): Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled.

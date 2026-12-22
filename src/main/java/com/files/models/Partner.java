@@ -147,7 +147,7 @@ public class Partner implements ModelInterface {
   }
 
   /**
-   * Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+   * Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
    */
   @JsonProperty("allow_credential_changes")
   public Boolean allowCredentialChanges;
@@ -634,7 +634,7 @@ public class Partner implements ModelInterface {
    * <li>{@code ai_assistant_personality_id} (Long): AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.</li>
    * <li>{@code allowed_ips} (String): A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.</li>
    * <li>{@code allow_bypassing_2fa_policies} (Boolean): Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.</li>
-   * <li>{@code allow_credential_changes} (Boolean): Allow Partner Admins to change or reset credentials for users belonging to this Partner.</li>
+   * <li>{@code allow_credential_changes} (Boolean): Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.</li>
    * <li>{@code allow_providing_gpg_keys} (Boolean): Allow Partner Admins to provide GPG keys.</li>
    * <li>{@code allow_user_creation} (Boolean): Allow Partner Admins to create users.</li>
    * <li>{@code cc_emails_to_responsible_party} (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.</li>
@@ -867,7 +867,7 @@ public class Partner implements ModelInterface {
    * <li>{@code ai_assistant_personality_id} (Long): AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.</li>
    * <li>{@code allowed_ips} (String): A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.</li>
    * <li>{@code allow_bypassing_2fa_policies} (Boolean): Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.</li>
-   * <li>{@code allow_credential_changes} (Boolean): Allow Partner Admins to change or reset credentials for users belonging to this Partner.</li>
+   * <li>{@code allow_credential_changes} (Boolean): Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.</li>
    * <li>{@code allow_providing_gpg_keys} (Boolean): Allow Partner Admins to provide GPG keys.</li>
    * <li>{@code allow_user_creation} (Boolean): Allow Partner Admins to create users.</li>
    * <li>{@code cc_emails_to_responsible_party} (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.</li>
@@ -926,7 +926,7 @@ public class Partner implements ModelInterface {
    * <li>{@code ai_assistant_personality_id} (Long): AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.</li>
    * <li>{@code allowed_ips} (String): A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.</li>
    * <li>{@code allow_bypassing_2fa_policies} (Boolean): Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.</li>
-   * <li>{@code allow_credential_changes} (Boolean): Allow Partner Admins to change or reset credentials for users belonging to this Partner.</li>
+   * <li>{@code allow_credential_changes} (Boolean): Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.</li>
    * <li>{@code allow_providing_gpg_keys} (Boolean): Allow Partner Admins to provide GPG keys.</li>
    * <li>{@code allow_user_creation} (Boolean): Allow Partner Admins to create users.</li>
    * <li>{@code cc_emails_to_responsible_party} (Boolean): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.</li>

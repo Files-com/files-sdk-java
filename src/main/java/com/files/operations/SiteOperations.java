@@ -317,7 +317,7 @@ public final class SiteOperations extends ResourceOperations {
    * <li>{@code login_help_text} (String): Login help text</li>
    * <li>{@code use_dedicated_ips_for_smtp} (Boolean): If using custom SMTP, should we use dedicated IPs to deliver emails?</li>
    * <li>{@code email_footer_custom_text} (String): Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).</li>
-   * <li>{@code smtp_address} (String): SMTP server hostname or IP</li>
+   * <li>{@code smtp_address} (String): SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.</li>
    * <li>{@code smtp_authentication} (String): SMTP server authentication type</li>
    * <li>{@code smtp_from} (String): From address to use when mailing through custom SMTP</li>
    * <li>{@code smtp_username} (String): SMTP server username</li>
@@ -341,7 +341,7 @@ public final class SiteOperations extends ResourceOperations {
    * <li>{@code login_page_background_image_delete} (Boolean): If true, will delete the file stored in login_page_background_image</li>
    * <li>{@code disable_2fa_with_delay} (Boolean): If set to true, we will begin the process of disabling 2FA on this site.</li>
    * <li>{@code redirect_old_subdomain} (Boolean): If true, and if changing the site subdomain, then create a redirect from the previous Files.com subdomain to the new Files.com subdomain.</li>
-   * <li>{@code smtp_password} (String): Password for SMTP server.</li>
+   * <li>{@code smtp_password} (String): Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names

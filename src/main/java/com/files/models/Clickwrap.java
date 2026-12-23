@@ -146,7 +146,7 @@ public class Clickwrap implements ModelInterface {
   }
 
   /**
-   * Body text of Clickwrap (supports Markdown formatting).
+   * Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
    */
   @JsonProperty("body")
   public String body;
@@ -242,12 +242,36 @@ public class Clickwrap implements ModelInterface {
   }
 
   /**
+   * Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+   */
+  @JsonProperty("in_use")
+  public Boolean inUse;
+
+  /**
+   * Gets {@link #inUse}.
+   *
+   * @return the value of {@link #inUse}
+   */
+  public Boolean getInUse() {
+    return inUse;
+  }
+
+  /**
+   * Sets {@link #inUse}.
+   *
+   * @param inUse the new value
+   */
+  public void setInUse(Boolean inUse) {
+    this.inUse = inUse;
+  }
+
+  /**
    * Updates this Clickwrap. On success, this object's attributes are replaced by the server's response, which is also returned.
    * <p>Update Clickwrap
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)</li>
-   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting).</li>
+   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.</li>
    * <li>{@code use_with_bundles} (String): Use this Clickwrap for Bundles?</li>
    * <li>{@code use_with_inboxes} (String): Use this Clickwrap for Inboxes?</li>
    * <li>{@code use_with_users} (String): Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).</li>
@@ -312,6 +336,7 @@ public class Clickwrap implements ModelInterface {
     this.useWithUsers = canonical.useWithUsers;
     this.useWithBundles = canonical.useWithBundles;
     this.useWithInboxes = canonical.useWithInboxes;
+    this.inUse = canonical.inUse;
   }
 
   /**
@@ -449,7 +474,7 @@ public class Clickwrap implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)</li>
-   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting).</li>
+   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.</li>
    * <li>{@code use_with_bundles} (String): Use this Clickwrap for Bundles?</li>
    * <li>{@code use_with_inboxes} (String): Use this Clickwrap for Inboxes?</li>
    * <li>{@code use_with_users} (String): Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).</li>
@@ -496,7 +521,7 @@ public class Clickwrap implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)</li>
-   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting).</li>
+   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.</li>
    * <li>{@code use_with_bundles} (String): Use this Clickwrap for Bundles?</li>
    * <li>{@code use_with_inboxes} (String): Use this Clickwrap for Inboxes?</li>
    * <li>{@code use_with_users} (String): Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).</li>

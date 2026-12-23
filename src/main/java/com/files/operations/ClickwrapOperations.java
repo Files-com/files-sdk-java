@@ -191,7 +191,7 @@ public final class ClickwrapOperations extends ResourceOperations {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)</li>
-   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting).</li>
+   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.</li>
    * <li>{@code use_with_bundles} (String): Use this Clickwrap for Bundles?</li>
    * <li>{@code use_with_inboxes} (String): Use this Clickwrap for Inboxes?</li>
    * <li>{@code use_with_users} (String): Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).</li>
@@ -262,7 +262,7 @@ public final class ClickwrapOperations extends ResourceOperations {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)</li>
-   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting).</li>
+   * <li>{@code body} (String): Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.</li>
    * <li>{@code use_with_bundles} (String): Use this Clickwrap for Bundles?</li>
    * <li>{@code use_with_inboxes} (String): Use this Clickwrap for Inboxes?</li>
    * <li>{@code use_with_users} (String): Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).</li>

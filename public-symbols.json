@@ -3540,6 +3540,10 @@
           "field": "id",
           "getter": "getId"
         },
+        "in_use": {
+          "field": "inUse",
+          "getter": "getInUse"
+        },
         "name": {
           "field": "name",
           "getter": "getName"

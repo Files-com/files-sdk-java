@@ -1223,6 +1223,7 @@ public final class UserOperations extends ResourceOperations {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code new_owner_id} (Long): Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.</li>
+   * <li>{@code revoke_bundles} (Boolean): If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.</li>
    * </ul>
    *
    * @param id User ID.
@@ -1247,6 +1248,10 @@ public final class UserOperations extends ResourceOperations {
 
     if (parameters.containsKey("new_owner_id") && !(parameters.get("new_owner_id") instanceof Long || parameters.get("new_owner_id") instanceof Integer)) {
       throw new IllegalArgumentException("Bad parameter: new_owner_id must be of type Long or Integer parameters[\"new_owner_id\"]");
+    }
+
+    if (parameters.containsKey("revoke_bundles") && !(parameters.get("revoke_bundles") instanceof Boolean)) {
+      throw new IllegalArgumentException("Bad parameter: revoke_bundles must be of type Boolean parameters[\"revoke_bundles\"]");
     }
 
     String apiPath = String.format("/users/%s", UrlUtils.encodeUrlPath(String.valueOf(id)));

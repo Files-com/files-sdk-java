@@ -2632,6 +2632,7 @@ public class User implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code new_owner_id} (Long): Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.</li>
+   * <li>{@code revoke_bundles} (Boolean): If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -3269,6 +3270,7 @@ public class User implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code new_owner_id} (Long): Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.</li>
+   * <li>{@code revoke_bundles} (Boolean): If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.</li>
    * </ul>
    *
    * @param id User ID.

@@ -585,6 +585,7 @@ User user = User.update(1L, parameters, null);
 ```java
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("new_owner_id", 1L);
+parameters.put("revoke_bundles", false);
 User.delete(1L, parameters, null);
 ```
 
@@ -592,6 +593,7 @@ User.delete(1L, parameters, null);
 
 * `id` (Long): Required - User ID.
 * `new_owner_id` (Long): Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+* `revoke_bundles` (Boolean): If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
 
 
 ---
@@ -797,6 +799,7 @@ User result = user.update(parameters);
 User user = User.find(1L, null, null);
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("new_owner_id", 1L);
+parameters.put("revoke_bundles", false);
 user.delete(parameters);
 ```
 
@@ -804,3 +807,4 @@ user.delete(parameters);
 
 * `id` (Long): Required - User ID.
 * `new_owner_id` (Long): Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+* `revoke_bundles` (Boolean): If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.

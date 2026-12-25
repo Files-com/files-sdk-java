@@ -123,7 +123,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * User ID of the User who created the file/folder
+   * User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_id")
   public Long createdById;
@@ -147,7 +147,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the API key that created the file/folder
+   * ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_api_key_id")
   public Long createdByApiKeyId;
@@ -171,7 +171,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the AS2 Incoming Message that created the file/folder
+   * ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_as2_incoming_message_id")
   public Long createdByAs2IncomingMessageId;
@@ -195,7 +195,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Automation that created the file/folder
+   * ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_automation_id")
   public Long createdByAutomationId;
@@ -219,7 +219,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Bundle Registration that created the file/folder
+   * ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_bundle_registration_id")
   public Long createdByBundleRegistrationId;
@@ -243,7 +243,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Inbox that created the file/folder
+   * ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_inbox_id")
   public Long createdByInboxId;
@@ -267,7 +267,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Remote Server that created the file/folder
+   * ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_remote_server_id")
   public Long createdByRemoteServerId;
@@ -291,7 +291,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Sync that created the file/folder
+   * ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("created_by_sync_id")
   public Long createdBySyncId;
@@ -426,7 +426,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * User ID of the User who last modified the file/folder
+   * User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("last_modified_by_id")
   public Long lastModifiedById;
@@ -450,7 +450,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the API key that last modified the file/folder
+   * ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("last_modified_by_api_key_id")
   public Long lastModifiedByApiKeyId;
@@ -474,7 +474,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Automation that last modified the file/folder
+   * ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("last_modified_by_automation_id")
   public Long lastModifiedByAutomationId;
@@ -498,7 +498,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Bundle Registration that last modified the file/folder
+   * ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("last_modified_by_bundle_registration_id")
   public Long lastModifiedByBundleRegistrationId;
@@ -522,7 +522,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Remote Server that last modified the file/folder
+   * ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("last_modified_by_remote_server_id")
   public Long lastModifiedByRemoteServerId;
@@ -546,7 +546,7 @@ public class Folder implements ModelInterface {
   }
 
   /**
-   * ID of the Sync that last modified the file/folder
+   * ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
    */
   @JsonProperty("last_modified_by_sync_id")
   public Long lastModifiedBySyncId;

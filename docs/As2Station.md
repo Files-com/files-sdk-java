@@ -17,8 +17,7 @@
   "public_certificate_issuer": "example",
   "public_certificate_serial": "example",
   "public_certificate_not_before": "example",
-  "public_certificate_not_after": "example",
-  "private_key_password_md5": "example"
+  "public_certificate_not_after": "example"
 }
 ```
 
@@ -36,7 +35,6 @@
 * `public_certificate_serial` / `publicCertificateSerial`  (string): Serial of public certificate used for message security.
 * `public_certificate_not_before` / `publicCertificateNotBefore`  (string): Not before value of public certificate used for message security.
 * `public_certificate_not_after` / `publicCertificateNotAfter`  (string): Not after value of public certificate used for message security.
-* `private_key_password_md5` / `privateKeyPasswordMd5`  (string): MD5 hash of private key password used for message security.
 * `private_key` / `privateKey`  (string): PEM-encoded private key matching public_certificate.
 * `private_key_password` / `privateKeyPassword`  (string): Password for the PEM-encoded private key.
 * `pkcs12` / `pkcs12`  (string): Base64-encoded PKCS#12 (.pfx or .p12) file containing the identity's certificate and private key. Provide this instead of public_certificate and private_key.

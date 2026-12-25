@@ -1563,10 +1563,6 @@
           "field": "privateKeyPassword",
           "getter": "getPrivateKeyPassword"
         },
-        "private_key_password_md5": {
-          "field": "privateKeyPasswordMd5",
-          "getter": "getPrivateKeyPasswordMd5"
-        },
         "public_certificate": {
           "field": "publicCertificate",
           "getter": "getPublicCertificate"
@@ -5949,10 +5945,6 @@
         "private_key_password": {
           "field": "privateKeyPassword",
           "getter": "getPrivateKeyPassword"
-        },
-        "private_key_password_md5": {
-          "field": "privateKeyPasswordMd5",
-          "getter": "getPrivateKeyPasswordMd5"
         },
         "public_key": {
           "field": "publicKey",

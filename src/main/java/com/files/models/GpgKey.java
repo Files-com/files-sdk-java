@@ -411,30 +411,6 @@ public class GpgKey implements ModelInterface {
   }
 
   /**
-   * GPG private key password. Only required for password protected keys.
-   */
-  @JsonProperty("private_key_password_md5")
-  public String privateKeyPasswordMd5;
-
-  /**
-   * Gets {@link #privateKeyPasswordMd5}.
-   *
-   * @return the value of {@link #privateKeyPasswordMd5}
-   */
-  public String getPrivateKeyPasswordMd5() {
-    return privateKeyPasswordMd5;
-  }
-
-  /**
-   * Sets {@link #privateKeyPasswordMd5}.
-   *
-   * @param privateKeyPasswordMd5 the new value
-   */
-  public void setPrivateKeyPasswordMd5(String privateKeyPasswordMd5) {
-    this.privateKeyPasswordMd5 = privateKeyPasswordMd5;
-  }
-
-  /**
    * The GPG public key
    */
   @JsonProperty("public_key")
@@ -704,7 +680,6 @@ public class GpgKey implements ModelInterface {
     this.privateKeyMd5 = canonical.privateKeyMd5;
     this.generatedPublicKey = canonical.generatedPublicKey;
     this.generatedPrivateKey = canonical.generatedPrivateKey;
-    this.privateKeyPasswordMd5 = canonical.privateKeyPasswordMd5;
     this.publicKey = canonical.publicKey;
     this.privateKey = canonical.privateKey;
     this.privateKeyPassword = canonical.privateKeyPassword;

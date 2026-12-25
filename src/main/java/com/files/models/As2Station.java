@@ -434,30 +434,6 @@ public class As2Station implements ModelInterface {
   }
 
   /**
-   * MD5 hash of private key password used for message security.
-   */
-  @JsonProperty("private_key_password_md5")
-  public String privateKeyPasswordMd5;
-
-  /**
-   * Gets {@link #privateKeyPasswordMd5}.
-   *
-   * @return the value of {@link #privateKeyPasswordMd5}
-   */
-  public String getPrivateKeyPasswordMd5() {
-    return privateKeyPasswordMd5;
-  }
-
-  /**
-   * Sets {@link #privateKeyPasswordMd5}.
-   *
-   * @param privateKeyPasswordMd5 the new value
-   */
-  public void setPrivateKeyPasswordMd5(String privateKeyPasswordMd5) {
-    this.privateKeyPasswordMd5 = privateKeyPasswordMd5;
-  }
-
-  /**
    * PEM-encoded private key matching public_certificate.
    */
   @JsonProperty("private_key")
@@ -633,7 +609,6 @@ public class As2Station implements ModelInterface {
     this.publicCertificateSerial = canonical.publicCertificateSerial;
     this.publicCertificateNotBefore = canonical.publicCertificateNotBefore;
     this.publicCertificateNotAfter = canonical.publicCertificateNotAfter;
-    this.privateKeyPasswordMd5 = canonical.privateKeyPasswordMd5;
     this.privateKey = canonical.privateKey;
     this.privateKeyPassword = canonical.privateKeyPassword;
     this.pkcs12 = canonical.pkcs12;

@@ -756,7 +756,7 @@ public class SsoStrategy implements ModelInterface {
   }
 
   /**
-   * LDAP host
+   * LDAP host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
    */
   @JsonProperty("ldap_host")
   public String ldapHost;
@@ -771,7 +771,7 @@ public class SsoStrategy implements ModelInterface {
   }
 
   /**
-   * LDAP backup host
+   * LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
    */
   @JsonProperty("ldap_host_2")
   public String ldapHost2;
@@ -786,7 +786,7 @@ public class SsoStrategy implements ModelInterface {
   }
 
   /**
-   * LDAP backup host
+   * LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
    */
   @JsonProperty("ldap_host_3")
   public String ldapHost3;
@@ -801,7 +801,7 @@ public class SsoStrategy implements ModelInterface {
   }
 
   /**
-   * LDAP port
+   * LDAP port. Changing this clears the saved LDAP password unless ldap_password is provided with the change.
    */
   @JsonProperty("ldap_port")
   public Long ldapPort;

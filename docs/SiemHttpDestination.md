@@ -67,7 +67,7 @@
 * `id` / `id`  (int64): SIEM HTTP Destination ID
 * `name` / `name`  (string): Name for this Destination
 * `destination_type` / `destinationType`  (string): Destination Type
-* `destination_url` / `destinationUrl`  (string): Destination Url
+* `destination_url` / `destinationUrl`  (string): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 * `file_destination_path` / `fileDestinationPath`  (string): Applicable only for destination type: file. Destination folder path on Files.com.
 * `file_format` / `fileFormat`  (string): Applicable only for destination type: file. Generated file format.
 * `file_interval_minutes` / `fileIntervalMinutes`  (int64): Applicable only for destination type: file. Interval, in minutes, between file deliveries.
@@ -228,7 +228,7 @@ SiemHttpDestination siemHttpDestination = SiemHttpDestination.create(parameters,
 * `exavault_api_request_send_enabled` (Boolean): Whether or not sending is enabled for exavault_api_request logs.
 * `settings_change_send_enabled` (Boolean): Whether or not sending is enabled for settings_change logs.
 * `destination_type` (String): Required - Destination Type
-* `destination_url` (String): Destination Url
+* `destination_url` (String): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 
 
 ---
@@ -273,7 +273,7 @@ SiemHttpDestination.sendTestEntry(parameters, null);
 
 * `siem_http_destination_id` (Long): SIEM HTTP Destination ID
 * `destination_type` (String): Destination Type
-* `destination_url` (String): Destination Url
+* `destination_url` (String): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 * `name` (String): Name for this Destination
 * `additional_headers` (Object): Additional HTTP Headers included in calls to the destination URL
 * `sending_active` (Boolean): Whether this SIEM HTTP Destination is currently being sent to or not
@@ -379,7 +379,7 @@ SiemHttpDestination siemHttpDestination = SiemHttpDestination.update(1L, paramet
 * `exavault_api_request_send_enabled` (Boolean): Whether or not sending is enabled for exavault_api_request logs.
 * `settings_change_send_enabled` (Boolean): Whether or not sending is enabled for settings_change logs.
 * `destination_type` (String): Destination Type
-* `destination_url` (String): Destination Url
+* `destination_url` (String): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 
 
 ---
@@ -469,7 +469,7 @@ SiemHttpDestination result = siemHttpDestination.update(parameters);
 * `exavault_api_request_send_enabled` (Boolean): Whether or not sending is enabled for exavault_api_request logs.
 * `settings_change_send_enabled` (Boolean): Whether or not sending is enabled for settings_change logs.
 * `destination_type` (String): Destination Type
-* `destination_url` (String): Destination Url
+* `destination_url` (String): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 
 
 ---

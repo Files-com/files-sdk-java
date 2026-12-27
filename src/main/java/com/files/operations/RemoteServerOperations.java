@@ -383,7 +383,7 @@ public final class RemoteServerOperations extends ResourceOperations {
    * <li>{@code pin_to_site_region} (Boolean): If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.</li>
    * <li>{@code port} (Long): Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.</li>
    * <li>{@code upload_staging_path} (String): Upload staging path.  Applies to SFTP only.  If a path is provided here, files will first be uploaded to this path on the remote folder and the moved into the final correct path via an SFTP move command.  This is required by some remote MFT systems to emulate atomic uploads, which are otherwise not supoprted by SFTP.</li>
-   * <li>{@code remote_server_credential_id} (Long): ID of Remote Server Credential, if applicable.</li>
+   * <li>{@code remote_server_credential_id} (Long): ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.</li>
    * <li>{@code s3_assume_role_arn} (String): AWS IAM Role ARN for AssumeRole authentication.</li>
    * <li>{@code s3_assume_role_duration_seconds} (Long): Session duration in seconds for AssumeRole authentication (900-43200).</li>
    * <li>{@code s3_bucket} (String): S3 bucket name</li>
@@ -919,7 +919,7 @@ public final class RemoteServerOperations extends ResourceOperations {
    * <li>{@code pin_to_site_region} (Boolean): If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.</li>
    * <li>{@code port} (Long): Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.</li>
    * <li>{@code upload_staging_path} (String): Upload staging path.  Applies to SFTP only.  If a path is provided here, files will first be uploaded to this path on the remote folder and the moved into the final correct path via an SFTP move command.  This is required by some remote MFT systems to emulate atomic uploads, which are otherwise not supoprted by SFTP.</li>
-   * <li>{@code remote_server_credential_id} (Long): ID of Remote Server Credential, if applicable.</li>
+   * <li>{@code remote_server_credential_id} (Long): ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.</li>
    * <li>{@code s3_assume_role_arn} (String): AWS IAM Role ARN for AssumeRole authentication.</li>
    * <li>{@code s3_assume_role_duration_seconds} (Long): Session duration in seconds for AssumeRole authentication (900-43200).</li>
    * <li>{@code s3_bucket} (String): S3 bucket name</li>

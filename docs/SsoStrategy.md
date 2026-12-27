@@ -105,10 +105,10 @@
 * `ldap_domain` / `ldapDomain`  (string): Domain name that will be appended to LDAP usernames
 * `display_on_login_page` / `displayOnLoginPage`  (boolean): Should this strategy be displayed on the login page?
 * `public_sso_domain` / `publicSsoDomain`  (string): Username domain that can publicly discover this SSO provider on this site. Set to null to turn off discovery.
-* `ldap_host` / `ldapHost`  (string): LDAP host
-* `ldap_host_2` / `ldapHost2`  (string): LDAP backup host
-* `ldap_host_3` / `ldapHost3`  (string): LDAP backup host
-* `ldap_port` / `ldapPort`  (int64): LDAP port
+* `ldap_host` / `ldapHost`  (string): LDAP host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
+* `ldap_host_2` / `ldapHost2`  (string): LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
+* `ldap_host_3` / `ldapHost3`  (string): LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
+* `ldap_port` / `ldapPort`  (int64): LDAP port. Changing this clears the saved LDAP password unless ldap_password is provided with the change.
 * `ldap_provisioning_enabled` / `ldapProvisioningEnabled`  (boolean): Use LDAP server settings for scheduled provisioning while using this SSO provider for authentication?
 * `ldap_secure` / `ldapSecure`  (boolean): Use secure LDAP?
 * `ldap_server_certificate` / `ldapServerCertificate`  (string): How to validate the LDAP server certificate. `require_match` validates the certificate chain and hostname; `allow_any` disables certificate validation.

@@ -217,7 +217,7 @@ public final class SiemHttpDestinationOperations extends ResourceOperations {
    * <li>{@code exavault_api_request_send_enabled} (Boolean): Whether or not sending is enabled for exavault_api_request logs.</li>
    * <li>{@code settings_change_send_enabled} (Boolean): Whether or not sending is enabled for settings_change logs.</li>
    * <li>{@code destination_type} (String): Required. Destination Type</li>
-   * <li>{@code destination_url} (String): Destination Url</li>
+   * <li>{@code destination_url} (String): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -393,7 +393,7 @@ public final class SiemHttpDestinationOperations extends ResourceOperations {
    * <ul>
    * <li>{@code siem_http_destination_id} (Long): SIEM HTTP Destination ID</li>
    * <li>{@code destination_type} (String): Destination Type</li>
-   * <li>{@code destination_url} (String): Destination Url</li>
+   * <li>{@code destination_url} (String): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.</li>
    * <li>{@code name} (String): Name for this Destination</li>
    * <li>{@code additional_headers} (Object): Additional HTTP Headers included in calls to the destination URL</li>
    * <li>{@code sending_active} (Boolean): Whether this SIEM HTTP Destination is currently being sent to or not</li>
@@ -637,7 +637,7 @@ public final class SiemHttpDestinationOperations extends ResourceOperations {
    * <li>{@code exavault_api_request_send_enabled} (Boolean): Whether or not sending is enabled for exavault_api_request logs.</li>
    * <li>{@code settings_change_send_enabled} (Boolean): Whether or not sending is enabled for settings_change logs.</li>
    * <li>{@code destination_type} (String): Destination Type</li>
-   * <li>{@code destination_url} (String): Destination Url</li>
+   * <li>{@code destination_url} (String): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.</li>
    * </ul>
    *
    * @param id Siem Http Destination ID.

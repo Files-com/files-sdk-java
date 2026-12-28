@@ -275,7 +275,6 @@ public final class DesktopConfigurationProfileOperations extends ResourceOperati
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Profile name</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code mount_mappings} (Object): Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.</li>
    * <li>{@code use_for_all_users} (Boolean): Whether this profile applies to all users in the Workspace by default</li>
    * <li>{@code disable_drive_mounting} (Boolean): Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile</li>
@@ -304,10 +303,6 @@ public final class DesktopConfigurationProfileOperations extends ResourceOperati
 
     if (parameters.containsKey("name") && !(parameters.get("name") instanceof String)) {
       throw new IllegalArgumentException("Bad parameter: name must be of type String parameters[\"name\"]");
-    }
-
-    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
-      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
     }
 
     if (parameters.containsKey("mount_mappings") && !(parameters.get("mount_mappings") instanceof Object)) {

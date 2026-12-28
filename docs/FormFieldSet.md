@@ -84,7 +84,6 @@ HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("user_id", 1L);
 parameters.put("title", "Sample Form Title");
 parameters.put("require_complete_metadata_capture", false);
-parameters.put("workspace_id", 1L);
 parameters.put("skip_email", false);
 parameters.put("skip_name", false);
 parameters.put("skip_company", false);
@@ -94,6 +93,7 @@ map1.put("field_type", "dropdown");
 map1.put("required", true);
 map1.put("options_for_select", new Object[] {"Finance", "Sales"});
 parameters.put("form_fields", new Object[] {map1});
+parameters.put("workspace_id", 1L);
 FormFieldSet formFieldSet = FormFieldSet.create(parameters, null);
 ```
 
@@ -102,11 +102,11 @@ FormFieldSet formFieldSet = FormFieldSet.create(parameters, null);
 * `user_id` (Long): User ID.  Provide a value of `0` to operate the current session's user.
 * `title` (String): Title to be displayed
 * `require_complete_metadata_capture` (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-* `workspace_id` (Long): Workspace ID
 * `skip_email` (Boolean): Skip validating form email
 * `skip_name` (Boolean): Skip validating form name
 * `skip_company` (Boolean): Skip validating company
 * `form_fields` (Object[]): 
+* `workspace_id` (Long): Workspace ID
 
 
 ---
@@ -117,7 +117,6 @@ FormFieldSet formFieldSet = FormFieldSet.create(parameters, null);
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("title", "Sample Form Title");
 parameters.put("require_complete_metadata_capture", false);
-parameters.put("workspace_id", 1L);
 parameters.put("skip_email", false);
 parameters.put("skip_name", false);
 parameters.put("skip_company", false);
@@ -135,7 +134,6 @@ FormFieldSet formFieldSet = FormFieldSet.update(1L, parameters, null);
 * `id` (Long): Required - Form Field Set ID.
 * `title` (String): Title to be displayed
 * `require_complete_metadata_capture` (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-* `workspace_id` (Long): Workspace ID
 * `skip_email` (Boolean): Skip validating form email
 * `skip_name` (Boolean): Skip validating form name
 * `skip_company` (Boolean): Skip validating company
@@ -165,7 +163,6 @@ FormFieldSet formFieldSet = FormFieldSet.find(1L, null, null);
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("title", "Sample Form Title");
 parameters.put("require_complete_metadata_capture", false);
-parameters.put("workspace_id", 1L);
 parameters.put("skip_email", false);
 parameters.put("skip_name", false);
 parameters.put("skip_company", false);
@@ -183,7 +180,6 @@ FormFieldSet result = formFieldSet.update(parameters);
 * `id` (Long): Required - Form Field Set ID.
 * `title` (String): Title to be displayed
 * `require_complete_metadata_capture` (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-* `workspace_id` (Long): Workspace ID
 * `skip_email` (Boolean): Skip validating form email
 * `skip_name` (Boolean): Skip validating form name
 * `skip_company` (Boolean): Skip validating company

@@ -278,7 +278,6 @@ public final class AiAssistantPersonalityOperations extends ResourceOperations {
    * <li>{@code name} (String): AI Assistant Personality name.</li>
    * <li>{@code system_prompt} (String): System prompt injected into the in-app AI Assistant.</li>
    * <li>{@code use_by_default} (Boolean): Whether this personality is the default personality for the Workspace.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. `0` means the default workspace.</li>
    * </ul>
    *
    * @param id Ai Assistant Personality ID.
@@ -316,10 +315,6 @@ public final class AiAssistantPersonalityOperations extends ResourceOperations {
 
     if (parameters.containsKey("use_by_default") && !(parameters.get("use_by_default") instanceof Boolean)) {
       throw new IllegalArgumentException("Bad parameter: use_by_default must be of type Boolean parameters[\"use_by_default\"]");
-    }
-
-    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
-      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
     }
 
     String apiPath = String.format("/ai_assistant_personalities/%s", UrlUtils.encodeUrlPath(String.valueOf(id)));

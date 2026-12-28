@@ -89,7 +89,6 @@ parameters.put("apply_to_all_workspaces", false);
 parameters.put("name", "Concise Assistant");
 parameters.put("system_prompt", "Respond as a concise operations assistant.");
 parameters.put("use_by_default", false);
-parameters.put("workspace_id", 0L);
 AiAssistantPersonality aiAssistantPersonality = AiAssistantPersonality.update(1L, parameters, null);
 ```
 
@@ -100,7 +99,6 @@ AiAssistantPersonality aiAssistantPersonality = AiAssistantPersonality.update(1L
 * `name` (String): AI Assistant Personality name.
 * `system_prompt` (String): System prompt injected into the in-app AI Assistant.
 * `use_by_default` (Boolean): Whether this personality is the default personality for the Workspace.
-* `workspace_id` (Long): Workspace ID. `0` means the default workspace.
 
 
 ---
@@ -128,7 +126,6 @@ parameters.put("apply_to_all_workspaces", false);
 parameters.put("name", "Concise Assistant");
 parameters.put("system_prompt", "Respond as a concise operations assistant.");
 parameters.put("use_by_default", false);
-parameters.put("workspace_id", 0L);
 AiAssistantPersonality result = aiAssistantPersonality.update(parameters);
 ```
 
@@ -139,7 +136,6 @@ AiAssistantPersonality result = aiAssistantPersonality.update(parameters);
 * `name` (String): AI Assistant Personality name.
 * `system_prompt` (String): System prompt injected into the in-app AI Assistant.
 * `use_by_default` (Boolean): Whether this personality is the default personality for the Workspace.
-* `workspace_id` (Long): Workspace ID. `0` means the default workspace.
 
 
 ---

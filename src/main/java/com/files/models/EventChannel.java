@@ -278,7 +278,6 @@ public class EventChannel implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Event Channel name.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. 0 means the default workspace.</li>
    * <li>{@code description} (String): Event Channel description.</li>
    * <li>{@code enabled} (Boolean): Whether this Event Channel can dispatch events.</li>
    * <li>{@code default_channel} (Boolean): Whether this Event Channel is the default destination for newly published events.</li>
@@ -483,10 +482,10 @@ public class EventChannel implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Required. Event Channel name.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. 0 means the default workspace.</li>
    * <li>{@code description} (String): Event Channel description.</li>
    * <li>{@code enabled} (Boolean): Whether this Event Channel can dispatch events.</li>
    * <li>{@code default_channel} (Boolean): Whether this Event Channel is the default destination for newly published events.</li>
+   * <li>{@code workspace_id} (Long): Workspace ID. 0 means the default workspace.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -530,7 +529,6 @@ public class EventChannel implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Event Channel name.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. 0 means the default workspace.</li>
    * <li>{@code description} (String): Event Channel description.</li>
    * <li>{@code enabled} (Boolean): Whether this Event Channel can dispatch events.</li>
    * <li>{@code default_channel} (Boolean): Whether this Event Channel is the default destination for newly published events.</li>

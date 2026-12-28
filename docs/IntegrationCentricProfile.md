@@ -86,7 +86,6 @@ IntegrationCentricProfile integrationCentricProfile = IntegrationCentricProfile.
 ```java
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("name", "Business Systems Onboarding");
-parameters.put("workspace_id", 1L);
 HashMap<String, Object> map1 = new HashMap<>();
 map1.put("server_type", "dropbox");
 map1.put("name", "Dropbox");
@@ -99,7 +98,6 @@ IntegrationCentricProfile integrationCentricProfile = IntegrationCentricProfile.
 
 * `id` (Long): Required - Integration Centric Profile ID.
 * `name` (String): Profile name
-* `workspace_id` (Long): Workspace ID
 * `expected_remote_servers` (Object[]): Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
 * `use_for_all_users` (Boolean): Whether this profile applies to all users in the Workspace by default
 
@@ -126,7 +124,6 @@ IntegrationCentricProfile.delete(1L, parameters, null);
 IntegrationCentricProfile integrationCentricProfile = IntegrationCentricProfile.find(1L, null, null);
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("name", "Business Systems Onboarding");
-parameters.put("workspace_id", 1L);
 HashMap<String, Object> map1 = new HashMap<>();
 map1.put("server_type", "dropbox");
 map1.put("name", "Dropbox");
@@ -139,7 +136,6 @@ IntegrationCentricProfile result = integrationCentricProfile.update(parameters);
 
 * `id` (Long): Required - Integration Centric Profile ID.
 * `name` (String): Profile name
-* `workspace_id` (Long): Workspace ID
 * `expected_remote_servers` (Object[]): Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
 * `use_for_all_users` (Boolean): Whether this profile applies to all users in the Workspace by default
 

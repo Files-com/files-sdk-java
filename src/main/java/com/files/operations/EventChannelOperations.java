@@ -196,10 +196,10 @@ public final class EventChannelOperations extends ResourceOperations {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Required. Event Channel name.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. 0 means the default workspace.</li>
    * <li>{@code description} (String): Event Channel description.</li>
    * <li>{@code enabled} (Boolean): Whether this Event Channel can dispatch events.</li>
    * <li>{@code default_channel} (Boolean): Whether this Event Channel is the default destination for newly published events.</li>
+   * <li>{@code workspace_id} (Long): Workspace ID. 0 means the default workspace.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -218,10 +218,6 @@ public final class EventChannelOperations extends ResourceOperations {
       throw new IllegalArgumentException("Bad parameter: name must be of type String parameters[\"name\"]");
     }
 
-    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
-      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
-    }
-
     if (parameters.containsKey("description") && !(parameters.get("description") instanceof String)) {
       throw new IllegalArgumentException("Bad parameter: description must be of type String parameters[\"description\"]");
     }
@@ -232,6 +228,10 @@ public final class EventChannelOperations extends ResourceOperations {
 
     if (parameters.containsKey("default_channel") && !(parameters.get("default_channel") instanceof Boolean)) {
       throw new IllegalArgumentException("Bad parameter: default_channel must be of type Boolean parameters[\"default_channel\"]");
+    }
+
+    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
+      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
     }
 
     String apiPath = "/event_channels";
@@ -271,7 +271,6 @@ public final class EventChannelOperations extends ResourceOperations {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Event Channel name.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. 0 means the default workspace.</li>
    * <li>{@code description} (String): Event Channel description.</li>
    * <li>{@code enabled} (Boolean): Whether this Event Channel can dispatch events.</li>
    * <li>{@code default_channel} (Boolean): Whether this Event Channel is the default destination for newly published events.</li>
@@ -300,10 +299,6 @@ public final class EventChannelOperations extends ResourceOperations {
 
     if (parameters.containsKey("name") && !(parameters.get("name") instanceof String)) {
       throw new IllegalArgumentException("Bad parameter: name must be of type String parameters[\"name\"]");
-    }
-
-    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
-      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
     }
 
     if (parameters.containsKey("description") && !(parameters.get("description") instanceof String)) {

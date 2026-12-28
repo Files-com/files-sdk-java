@@ -63,20 +63,20 @@ EventChannel eventChannel = EventChannel.find(1L, parameters, null);
 ```java
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("name", "example");
-parameters.put("workspace_id", 1L);
 parameters.put("description", "example");
 parameters.put("enabled", true);
 parameters.put("default_channel", true);
+parameters.put("workspace_id", 1L);
 EventChannel eventChannel = EventChannel.create(parameters, null);
 ```
 
 ### Parameters
 
 * `name` (String): Required - Event Channel name.
-* `workspace_id` (Long): Workspace ID. 0 means the default workspace.
 * `description` (String): Event Channel description.
 * `enabled` (Boolean): Whether this Event Channel can dispatch events.
 * `default_channel` (Boolean): Whether this Event Channel is the default destination for newly published events.
+* `workspace_id` (Long): Workspace ID. 0 means the default workspace.
 
 
 ---
@@ -86,7 +86,6 @@ EventChannel eventChannel = EventChannel.create(parameters, null);
 ```java
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("name", "example");
-parameters.put("workspace_id", 1L);
 parameters.put("description", "example");
 parameters.put("enabled", true);
 parameters.put("default_channel", true);
@@ -97,7 +96,6 @@ EventChannel eventChannel = EventChannel.update(1L, parameters, null);
 
 * `id` (Long): Required - Event Channel ID.
 * `name` (String): Event Channel name.
-* `workspace_id` (Long): Workspace ID. 0 means the default workspace.
 * `description` (String): Event Channel description.
 * `enabled` (Boolean): Whether this Event Channel can dispatch events.
 * `default_channel` (Boolean): Whether this Event Channel is the default destination for newly published events.
@@ -125,7 +123,6 @@ EventChannel.delete(1L, parameters, null);
 EventChannel eventChannel = EventChannel.find(1L, null, null);
 HashMap<String, Object> parameters = new HashMap<>();
 parameters.put("name", "example");
-parameters.put("workspace_id", 1L);
 parameters.put("description", "example");
 parameters.put("enabled", true);
 parameters.put("default_channel", true);
@@ -136,7 +133,6 @@ EventChannel result = eventChannel.update(parameters);
 
 * `id` (Long): Required - Event Channel ID.
 * `name` (String): Event Channel name.
-* `workspace_id` (Long): Workspace ID. 0 means the default workspace.
 * `description` (String): Event Channel description.
 * `enabled` (Boolean): Whether this Event Channel can dispatch events.
 * `default_channel` (Boolean): Whether this Event Channel is the default destination for newly published events.

@@ -193,11 +193,11 @@ public final class FormFieldSetOperations extends ResourceOperations {
    * <li>{@code user_id} (Long): User ID.  Provide a value of `0` to operate the current session's user.</li>
    * <li>{@code title} (String): Title to be displayed</li>
    * <li>{@code require_complete_metadata_capture} (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code skip_email} (Boolean): Skip validating form email</li>
    * <li>{@code skip_name} (Boolean): Skip validating form name</li>
    * <li>{@code skip_company} (Boolean): Skip validating company</li>
    * <li>{@code form_fields} (Object[]): </li>
+   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -220,10 +220,6 @@ public final class FormFieldSetOperations extends ResourceOperations {
       throw new IllegalArgumentException("Bad parameter: require_complete_metadata_capture must be of type Boolean parameters[\"require_complete_metadata_capture\"]");
     }
 
-    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
-      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
-    }
-
     if (parameters.containsKey("skip_email") && !(parameters.get("skip_email") instanceof Boolean)) {
       throw new IllegalArgumentException("Bad parameter: skip_email must be of type Boolean parameters[\"skip_email\"]");
     }
@@ -238,6 +234,10 @@ public final class FormFieldSetOperations extends ResourceOperations {
 
     if (parameters.containsKey("form_fields") && !(parameters.get("form_fields") instanceof Object[])) {
       throw new IllegalArgumentException("Bad parameter: form_fields must be of type Object[] parameters[\"form_fields\"]");
+    }
+
+    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
+      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
     }
 
     String apiPath = "/form_field_sets";
@@ -278,7 +278,6 @@ public final class FormFieldSetOperations extends ResourceOperations {
    * <ul>
    * <li>{@code title} (String): Title to be displayed</li>
    * <li>{@code require_complete_metadata_capture} (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code skip_email} (Boolean): Skip validating form email</li>
    * <li>{@code skip_name} (Boolean): Skip validating form name</li>
    * <li>{@code skip_company} (Boolean): Skip validating company</li>
@@ -312,10 +311,6 @@ public final class FormFieldSetOperations extends ResourceOperations {
 
     if (parameters.containsKey("require_complete_metadata_capture") && !(parameters.get("require_complete_metadata_capture") instanceof Boolean)) {
       throw new IllegalArgumentException("Bad parameter: require_complete_metadata_capture must be of type Boolean parameters[\"require_complete_metadata_capture\"]");
-    }
-
-    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
-      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
     }
 
     if (parameters.containsKey("skip_email") && !(parameters.get("skip_email") instanceof Boolean)) {

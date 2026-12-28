@@ -223,7 +223,6 @@ public class IntegrationCentricProfile implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Profile name</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code expected_remote_servers} (Object[]): Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.</li>
    * <li>{@code use_for_all_users} (Boolean): Whether this profile applies to all users in the Workspace by default</li>
    * </ul>
@@ -474,7 +473,6 @@ public class IntegrationCentricProfile implements ModelInterface {
    * <p>The parameters map may hold:</p>
    * <ul>
    * <li>{@code name} (String): Profile name</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code expected_remote_servers} (Object[]): Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.</li>
    * <li>{@code use_for_all_users} (Boolean): Whether this profile applies to all users in the Workspace by default</li>
    * </ul>

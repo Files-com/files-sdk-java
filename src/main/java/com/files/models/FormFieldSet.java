@@ -368,7 +368,6 @@ public class FormFieldSet implements ModelInterface {
    * <ul>
    * <li>{@code title} (String): Title to be displayed</li>
    * <li>{@code require_complete_metadata_capture} (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code skip_email} (Boolean): Skip validating form email</li>
    * <li>{@code skip_name} (Boolean): Skip validating form name</li>
    * <li>{@code skip_company} (Boolean): Skip validating company</li>
@@ -582,11 +581,11 @@ public class FormFieldSet implements ModelInterface {
    * <li>{@code user_id} (Long): User ID.  Provide a value of `0` to operate the current session's user.</li>
    * <li>{@code title} (String): Title to be displayed</li>
    * <li>{@code require_complete_metadata_capture} (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code skip_email} (Boolean): Skip validating form email</li>
    * <li>{@code skip_name} (Boolean): Skip validating form name</li>
    * <li>{@code skip_company} (Boolean): Skip validating company</li>
    * <li>{@code form_fields} (Object[]): </li>
+   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -631,7 +630,6 @@ public class FormFieldSet implements ModelInterface {
    * <ul>
    * <li>{@code title} (String): Title to be displayed</li>
    * <li>{@code require_complete_metadata_capture} (Boolean): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture</li>
-   * <li>{@code workspace_id} (Long): Workspace ID</li>
    * <li>{@code skip_email} (Boolean): Skip validating form email</li>
    * <li>{@code skip_name} (Boolean): Skip validating form name</li>
    * <li>{@code skip_company} (Boolean): Skip validating company</li>

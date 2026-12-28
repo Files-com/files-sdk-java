@@ -281,7 +281,6 @@ public class AiAssistantPersonality implements ModelInterface {
    * <li>{@code name} (String): AI Assistant Personality name.</li>
    * <li>{@code system_prompt} (String): System prompt injected into the in-app AI Assistant.</li>
    * <li>{@code use_by_default} (Boolean): Whether this personality is the default personality for the Workspace.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. `0` means the default workspace.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -533,7 +532,6 @@ public class AiAssistantPersonality implements ModelInterface {
    * <li>{@code name} (String): AI Assistant Personality name.</li>
    * <li>{@code system_prompt} (String): System prompt injected into the in-app AI Assistant.</li>
    * <li>{@code use_by_default} (Boolean): Whether this personality is the default personality for the Workspace.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. `0` means the default workspace.</li>
    * </ul>
    *
    * @param id Ai Assistant Personality ID.

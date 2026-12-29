@@ -172,6 +172,8 @@ public class InboxUpload implements ModelInterface {
    * <li>{@code filter_gteq} (Object): If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`.</li>
    * <li>{@code filter_lt} (Object): If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`.</li>
    * <li>{@code filter_lteq} (Object): If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`.</li>
+   * <li>{@code inbox_id} (Long): ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.</li>
+   * <li>{@code inbox_registration_id} (Long): ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names

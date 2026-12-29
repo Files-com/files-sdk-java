@@ -53,6 +53,8 @@ public final class InboxUploadOperations extends ResourceOperations {
    * <li>{@code filter_gteq} (Object): If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`.</li>
    * <li>{@code filter_lt} (Object): If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`.</li>
    * <li>{@code filter_lteq} (Object): If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`.</li>
+   * <li>{@code inbox_id} (Long): ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.</li>
+   * <li>{@code inbox_registration_id} (Long): ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.</li>
    * </ul>
    *
    * @param parameters the request's parameters, by their API names
@@ -93,6 +95,14 @@ public final class InboxUploadOperations extends ResourceOperations {
 
     if (parameters.containsKey("filter_lteq") && !(parameters.get("filter_lteq") instanceof Object)) {
       throw new IllegalArgumentException("Bad parameter: filter_lteq must be of type Object parameters[\"filter_lteq\"]");
+    }
+
+    if (parameters.containsKey("inbox_id") && !(parameters.get("inbox_id") instanceof Long || parameters.get("inbox_id") instanceof Integer)) {
+      throw new IllegalArgumentException("Bad parameter: inbox_id must be of type Long or Integer parameters[\"inbox_id\"]");
+    }
+
+    if (parameters.containsKey("inbox_registration_id") && !(parameters.get("inbox_registration_id") instanceof Long || parameters.get("inbox_registration_id") instanceof Integer)) {
+      throw new IllegalArgumentException("Bad parameter: inbox_registration_id must be of type Long or Integer parameters[\"inbox_registration_id\"]");
     }
 
     String apiPath = "/inbox_uploads";

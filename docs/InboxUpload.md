@@ -36,6 +36,8 @@
 
 ```java
 HashMap<String, Object> parameters = new HashMap<>();
+parameters.put("inbox_id", 1L);
+parameters.put("inbox_registration_id", 1L);
 ListIterator<InboxUpload> inboxUploads = InboxUpload.list(parameters, null);
 ```
 
@@ -49,3 +51,5 @@ ListIterator<InboxUpload> inboxUploads = InboxUpload.list(parameters, null);
 * `filter_gteq` (Object): If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`.
 * `filter_lt` (Object): If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`.
 * `filter_lteq` (Object): If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`.
+* `inbox_id` (Long): ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.
+* `inbox_registration_id` (Long): ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.

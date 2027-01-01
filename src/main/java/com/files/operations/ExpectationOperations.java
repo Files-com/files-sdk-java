@@ -435,7 +435,6 @@ public final class ExpectationOperations extends ResourceOperations {
    * <li>{@code inactivity_interval} (Long): How many quiet seconds are required before final closure.</li>
    * <li>{@code max_open_interval} (Long): Hard-stop duration in seconds for unscheduled expectations.</li>
    * <li>{@code criteria} (Object): Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.</li>
-   * <li>{@code workspace_id} (Long): Workspace ID. `0` means the default workspace.</li>
    * </ul>
    *
    * @param id Expectation ID.
@@ -545,10 +544,6 @@ public final class ExpectationOperations extends ResourceOperations {
 
     if (parameters.containsKey("criteria") && !(parameters.get("criteria") instanceof Object)) {
       throw new IllegalArgumentException("Bad parameter: criteria must be of type Object parameters[\"criteria\"]");
-    }
-
-    if (parameters.containsKey("workspace_id") && !(parameters.get("workspace_id") instanceof Long || parameters.get("workspace_id") instanceof Integer)) {
-      throw new IllegalArgumentException("Bad parameter: workspace_id must be of type Long or Integer parameters[\"workspace_id\"]");
     }
 
     String apiPath = String.format("/expectations/%s", UrlUtils.encodeUrlPath(String.valueOf(id)));

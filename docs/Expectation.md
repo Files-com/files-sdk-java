@@ -242,7 +242,6 @@ map3.put("exact", 1);
 map2.put("count", map3);
 map2.put("extensions", new Object[] {"csv"});
 parameters.put("criteria", map2);
-parameters.put("workspace_id", 0L);
 Expectation expectation = Expectation.update(1L, parameters, null);
 ```
 
@@ -271,7 +270,6 @@ Expectation expectation = Expectation.update(1L, parameters, null);
 * `inactivity_interval` (Long): How many quiet seconds are required before final closure.
 * `max_open_interval` (Long): Hard-stop duration in seconds for unscheduled expectations.
 * `criteria` (Object): Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-* `workspace_id` (Long): Workspace ID. `0` means the default workspace.
 
 
 ---
@@ -340,7 +338,6 @@ map3.put("exact", 1);
 map2.put("count", map3);
 map2.put("extensions", new Object[] {"csv"});
 parameters.put("criteria", map2);
-parameters.put("workspace_id", 0L);
 Expectation result = expectation.update(parameters);
 ```
 
@@ -369,7 +366,6 @@ Expectation result = expectation.update(parameters);
 * `inactivity_interval` (Long): How many quiet seconds are required before final closure.
 * `max_open_interval` (Long): Hard-stop duration in seconds for unscheduled expectations.
 * `criteria` (Object): Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-* `workspace_id` (Long): Workspace ID. `0` means the default workspace.
 
 
 ---
